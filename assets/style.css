@@ -314,3 +314,11 @@ html, body { overflow-x: clip; }
 .btn-busca { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px; text-transform: none; letter-spacing: 0; padding: 14px 30px; }
 .busca.destaque { animation: destaque-busca 1.4s ease; }
 @keyframes destaque-busca { 0%, 60% { box-shadow: 0 0 0 4px rgba(59,125,216,.45); border-color: var(--azul-btn); } 100% { box-shadow: 0 0 0 0 rgba(59,125,216,0); } }
+/* redes sociais na faixa azul do topo */
+.faixa { position: relative; }
+.faixa-redes { position: absolute; top: 0; right: max(16px, calc(50% - 600px)); height: 34px; display: flex; align-items: center; }
+.faixa-redes .redes { display: flex; gap: 14px; margin: 0; }
+.faixa-redes .redes a { color: #fff; display: flex; padding: 0; background: none; width: auto; height: auto; }
+.faixa-redes svg { width: 18px; height: 18px; }
+.faixa-redes .redes a:hover { opacity: .8; }
+@media (max-width: 760px) { .faixa-in span { padding: 0 104px 0 12px; text-align: left; } .faixa-redes .redes { gap: 10px; } .faixa-redes svg { width: 17px; height: 17px; } }

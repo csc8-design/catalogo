@@ -282,7 +282,7 @@ def pagina(titulo, descricao, url_rel, corpo, prof=0, jsonld=None, barra="", cla
 {ld}
 </head><body class="{('com-barra ' if barra else '') + classe}">
 {SPRITE}
-<div class="faixa"><div class="faixa-in" id="faixa">{''.join(f'<span>{E(m)}</span>' for m in CFG['faixa'])}</div></div>
+<div class="faixa"><div class="faixa-in" id="faixa">{''.join(f'<span>{E(m)}</span>' for m in CFG['faixa'])}</div><div class="faixa-redes">{redes()}</div></div>
 <input type="checkbox" id="menu-abre" class="menu-chk" aria-hidden="true">
 <header class="topo"><div class="wrap topo-in">
   <label for="menu-abre" class="hamburguer" aria-label="Abrir menu">{I_MENU}</label>

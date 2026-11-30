@@ -16,7 +16,7 @@
   "horario": "Seg a Sex das 08h às 18h",
   "cnpj": "11239764000150",
   "faixa": [
-    "Atendimento pelo WhatsApp (61) 99983-4952",
+    "WhatsApp (61) 99983-4952",
     "Entrega Expressa 24h-72h",
     "Logística Própria CBMaq"
   ],
@@ -42,7 +42,7 @@
   "site_oficial": "https://cbmaq.com.br",
   "loja_online": "https://lojacbmaq.com.br/",
   "mercado_livre": "https://www.mercadolivre.com.br/loja/cbmaq",
-  "instagram": "https://instagram.com/cbmaq_",
+  "instagram": "https://www.instagram.com/cbmaq_",
   "categorias": [],
   "quem_somos_titulo": "CBMaq: experiência, confiança e atendimento próximo",
   "quem_somos": [
@@ -54,6 +54,11 @@
   "facebook": "https://www.facebook.com/cbmaqoficial",
   "youtube": "https://www.youtube.com/@cbmaqdistribuidorliugong5118",
   "banners": [
+    {
+      "alt": "Frete grátis para todo o Brasil – entrega em 24h/72h",
+      "computador": "assets/banners/frete-pc.webp",
+      "celular": "assets/banners/frete-cel.webp"
+    },
     {
       "alt": "Toda a linha de peças Mahindra",
       "busca": "mahindra",
