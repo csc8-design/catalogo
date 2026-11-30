@@ -85,8 +85,7 @@ jobs:
 
           # 0) diagnóstico: onde a conta FTP está e o que existe nela
           lftp_run "pwd; cls -1a ./; cls -1a ./public_html; cls -1a ./domains" > /tmp/dirs.txt 2>&1 || true
-          echo "::notice title=Pastas FTP::$(head -60 /tmp/dirs.txt | tr '
-' ' ')"
+          echo "::notice title=Pastas FTP::$(head -60 /tmp/dirs.txt | tr '\n' ' ')"
           for d in . public_html domains/catalogo.cbmaq.com.br/public_html; do
             lftp_run "cat $d/.manifesto.txt" 2>/dev/null | wc -l | xargs -I{} echo "::notice title=Manifesto em $d::{} linhas"
           done
