@@ -647,6 +647,10 @@ def manter_removidos(prods):
 if __name__ == "__main__":
     arq = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, "produtos.csv")
     prods, n_mantidos = manter_removidos(ler_produtos(arq))
+    if os.environ.get("SO_COM_ESTOQUE") == "1":
+        # publicação parcial: só as peças com saldo (o histórico continua com todas)
+        prods = [p for p in prods if p["estoque"] > 0]
+        print(f"SO_COM_ESTOQUE=1: publicando só {len(prods)} peças com estoque")
     n = gerar(prods)
     json.dump(URLS, open(ARQ_URLS, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     print(f"{len(prods)} produtos ({n_mantidos} fora do banco, mantidos com 'Consultar') -> {n} páginas geradas em {OUT}")

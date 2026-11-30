@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: publicar
-  cancel-in-progress: false
+  cancel-in-progress: true   # TEMPORÁRIO: cancela a publicação completa em andamento
 
 jobs:
   publicar:
@@ -48,6 +48,8 @@ jobs:
           fi
 
       - name: Gerar o site
+        env:
+          SO_COM_ESTOQUE: "1"   # TEMPORÁRIO: 1º envio só com as peças em estoque. Remover para publicar tudo.
         run: python gerar_site.py produtos.csv
 
       - name: Salvar histórico de páginas (endereços fixos e produtos removidos)
