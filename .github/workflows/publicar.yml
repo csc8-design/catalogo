@@ -57,14 +57,54 @@ jobs:
           git add urls_fixas.json historico_produtos.json
           git diff --cached --quiet || (git commit -m "Atualiza histórico de produtos [skip ci]" && git push)
 
+      # Envio com lftp: reconecta sozinho se a Hostinger derrubar a conexão, manda 4 arquivos por vez
+      # e só envia o que mudou (compara com o .manifesto.txt guardado no servidor). NUNCA apaga nada.
       - name: Enviar para a Hostinger (FTP)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./site/
-          server-dir: ${{ secrets.FTP_PASTA }}
-          # só envia o que mudou; NÃO apaga arquivos que já estão na pasta
-          dangerous-clean-slate: false
+        timeout-minutes: 150
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PASTA: ${{ secrets.FTP_PASTA }}
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          PASTA="${FTP_PASTA:-./}"
+          CONF='set ftp:ssl-allow true; set ftp:passive-mode true;
+                set net:timeout 30; set net:max-retries 10; set net:reconnect-interval-base 5;
+                set net:reconnect-interval-max 60; set cmd:fail-exit true'
+          lftp_run() { lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" -e "$CONF; $1; bye"; }
+
+          # 1) manifesto do último envio (se não existir, é o primeiro envio: manda tudo)
+          rm -f /tmp/anterior.txt
+          lftp_run "get $PASTA/.manifesto.txt -o /tmp/anterior.txt" || echo "Sem manifesto anterior: envio completo."
+          touch /tmp/anterior.txt
+
+          # 2) separa só os arquivos novos ou alterados numa pasta de envio
+          (cd site && find . -type f ! -name .manifesto.txt -print0 | sort -z | xargs -0 sha1sum) > site/.manifesto.txt
+          rm -rf /tmp/envio && mkdir -p /tmp/envio
+          python3 - <<'PY'
+          import os, shutil
+          ant = {}
+          for l in open('/tmp/anterior.txt', encoding='utf-8', errors='ignore'):
+              p = l.rstrip('\n').split('  ', 1)
+              if len(p) == 2: ant[p[1]] = p[0]
+          n = 0
+          for l in open('site/.manifesto.txt', encoding='utf-8'):
+              h, f = l.rstrip('\n').split('  ', 1)
+              if ant.get(f) != h:
+                  d = os.path.join('/tmp/envio', f)
+                  os.makedirs(os.path.dirname(d), exist_ok=True)
+                  shutil.copy2(os.path.join('site', f), d); n += 1
+          print(f"{n} arquivos novos ou alterados para enviar")
+          PY
+
+          # 3) envia (4 em paralelo); repete até 3 vezes se a conexão cair — o que já subiu não é reenviado
+          for tentativa in 1 2 3; do
+            if lftp_run "mirror --reverse --no-perms --parallel=4 --verbose=1 /tmp/envio/ $PASTA"; then ok=1; break; fi
+            echo "::warning::Conexão caiu (tentativa $tentativa). Retomando..."; sleep 20
+          done
+          [ "${ok:-}" = 1 ] || { echo "::error::Falha no envio FTP depois de 3 tentativas."; exit 1; }
+
+          # 4) só grava o manifesto no fim, quando tudo subiu
+          lftp_run "put site/.manifesto.txt -o $PASTA/.manifesto.txt"
+          echo "Publicado."
