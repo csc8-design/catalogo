@@ -84,11 +84,8 @@ jobs:
           lftp_run() { lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" -e "$CONF; $1; bye"; }
 
           # 0) diagnóstico: onde a conta FTP está e o que existe nela
-          lftp_run "pwd; cls -1a ./; cls -1a ./public_html; cls -1a ./domains" > /tmp/dirs.txt 2>&1 || true
+          timeout 60 lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" -e "$CONF; set cmd:fail-exit false; pwd; cls -1a ./; bye" > /tmp/dirs.txt 2>&1 || true
           echo "::notice title=Pastas FTP::$(head -60 /tmp/dirs.txt | tr '\n' ' ')"
-          for d in . public_html domains/catalogo.cbmaq.com.br/public_html; do
-            lftp_run "cat $d/.manifesto.txt" 2>/dev/null | wc -l | xargs -I{} echo "::notice title=Manifesto em $d::{} linhas"
-          done
 
           # 1) manifesto do último envio (se não existir, é o primeiro envio: manda tudo)
           rm -f /tmp/anterior.txt
