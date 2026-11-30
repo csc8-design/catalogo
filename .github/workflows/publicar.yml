@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: publicar
-  cancel-in-progress: false
+  cancel-in-progress: true   # uma publicação nova substitui a que está rodando (o envio retoma pelo manifesto)
 
 jobs:
   publicar:

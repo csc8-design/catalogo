@@ -336,15 +336,28 @@ def selo_estoque(p):
 
 
 def etiquetas(p):
-    """Categoria e Tipo de peça em uma linha discreta (só os que existem; não repete se forem iguais)."""
-    itens = [x for x in (p.get("categoria"), p.get("tipo")) if x]
-    if len(itens) == 2 and (itens[0].lower() in itens[1].lower() or itens[1].lower() in itens[0].lower()):
-        itens = [max(itens, key=len)]
-    return f'<span class="tags">{" · ".join(E(x) for x in itens)}</span>' if itens else ""
+    """Selos separados: Categoria (azul) e Tipo de peça (verde-água). Só mostra os que existem."""
+    cat, tipo = p.get("categoria", ""), p.get("tipo", "")
+    if cat and tipo and cat.lower() == tipo.lower():
+        tipo = ""
+    selos = ""
+    if cat:
+        selos += f'<span class="tag cat"><small>Categoria</small>{E(cat)}</span>'
+    if tipo:
+        selos += f'<span class="tag tipo"><small>Tipo de peça</small>{E(tipo)}</span>'
+    return f'<div class="tags">{selos}</div>' if selos else ""
+
+
+def opcoes(produtos, campo):
+    cont = {}
+    for p in produtos:
+        if p.get(campo):
+            cont[p[campo]] = cont.get(p[campo], 0) + 1
+    return "".join(f'<option value="{E(v)}">{E(v)} ({fmt(n)})</option>' for v, n in sorted(cont.items(), key=lambda x: x[0].lower()))
 
 
 def linha_produto(p, r):
-    return (f'<li><a class="nome" href="{r}p/{p["slug"]}.html"><span class="ref">{E(p["referencia"])}</span> {E(p["nome"])}{etiquetas(p)}</a>'
+    return (f'<li><div class="info"><a class="nome" href="{r}p/{p["slug"]}.html"><span class="ref">{E(p["referencia"])}</span> {E(p["nome"])}</a>{etiquetas(p)}</div>'
             f'{selo_estoque(p)}'
             f'<a class="btn-wa mini" href="{link_whats(p)}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar</span></a></li>')
 
@@ -400,7 +413,7 @@ def gerar(produtos):
 <nav class="trilha"><a href="../index.html">Início</a> › {(E(p['categoria']) + ' › ') if p['categoria'] else ''}Ref. {E(p['referencia'])}</nav>
 <article class="produto">{img}
   <div><p class="ref-rotulo">Referência</p><h1><span class="h1-ref">{E(p['referencia'])}</span> {E(p["nome"])}</h1>
-  {('<p class="chips">' + ''.join(f'<span class="chip"><small>{k}</small> {E(v)}</span>' for k, v in (("Categoria", p["categoria"]), ("Tipo de peça", p["tipo"])) if v) + '</p>') if (p["categoria"] or p["tipo"]) else ''}
+  {etiquetas(p)}
   
   {f'<p class="estoque grande">{unidades(p["estoque"])} em estoque</p>' if p["estoque"] > 0 else ''}
   <a class="btn-wa grande" href="{link_whats(p)}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar no WhatsApp</span></a>
@@ -621,6 +634,11 @@ def catalogo(produtos, r, h1, sub=None, populares=False):
   <form class="busca grande" onsubmit="return false" role="search">
     <input id="q" name="q" type="search" placeholder="Referência ou nome da peça" autocomplete="off" aria-label="Buscar produto">
   </form>
+  <div class="filtros">
+    <label class="f-cat"><span>Categoria</span><select id="f-cat"><option value="">Todas as categorias</option>{opcoes(produtos, "categoria")}</select></label>
+    <label class="f-tipo"><span>Tipo de peça</span><select id="f-tipo"><option value="">Todos os tipos</option>{opcoes(produtos, "tipo")}</select></label>
+    <button type="button" id="f-limpar" class="f-limpar" hidden>Limpar filtros</button>
+  </div>
   <p class="trabalhamos">Trabalhamos com: {marcas}</p>{mais_procurados(r) if populares else ""}
 </section>
 <p id="info" class="sub centro-txt"></p>

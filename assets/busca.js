@@ -130,34 +130,59 @@
   var dados = null, carregando = false;
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function etiquetas(p) {
-    var it = [p[6], p[7]].filter(Boolean);
-    if (it.length === 2) {
-      var a = it[0].toLowerCase(), b = it[1].toLowerCase();
-      if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) it = [a.length >= b.length ? it[0] : it[1]];
-    }
-    return it.length ? '<span class="tags">' + it.map(esc).join(' · ') + '</span>' : '';
+    var cat = p[6] || '', tipo = p[7] || '', s = '';
+    if (cat && tipo && cat.toLowerCase() === tipo.toLowerCase()) tipo = '';
+    if (cat) s += '<span class="tag cat"><small>Categoria</small>' + esc(cat) + '</span>';
+    if (tipo) s += '<span class="tag tipo"><small>Tipo de peça</small>' + esc(tipo) + '</span>';
+    return s ? '<div class="tags">' + s + '</div>' : '';
   }
   function linha(p) {
     var m = encodeURIComponent((cfg.tpl || '').replace('{produto}', p[1]).replace('{codigo}', p[0]).replace('{referencia}', p[0]));
-    return '<li><a class="nome" href="' + R + 'p/' + p[3] + '.html"><span class="ref">' + esc(p[0]) + '</span> ' + esc(p[1]) + etiquetas(p) + '</a>' +
+    return '<li><div class="info"><a class="nome" href="' + R + 'p/' + p[3] + '.html"><span class="ref">' + esc(p[0]) + '</span> ' + esc(p[1]) + '</a>' + etiquetas(p) + '</div>' +
       (p[5] > 0 ? '<span class="estoque">' + p[5].toLocaleString('pt-BR') + ' em estoque</span>' : '') +
       '<a class="btn-wa mini" target="_blank" rel="noopener" href="https://wa.me/' + cfg.wa + '?text=' + m + '">' + (cfg.ico || '') + '<span>Consultar</span></a></li>';
   }
+  var fCat = document.getElementById('f-cat'), fTipo = document.getElementById('f-tipo'), fLimpar = document.getElementById('f-limpar');
+  function filtro() { return { c: fCat ? fCat.value : '', t: fTipo ? fTipo.value : '' }; }
+  // mostra no "Tipo de peça" só os tipos que existem na categoria escolhida (e vice-versa)
+  function ajustarOpcoes() {
+    if (!dados || !fCat || !fTipo) return;
+    var f = filtro(), tipos = {}, cats = {};
+    dados.forEach(function (it) {
+      if (!f.c || it.p[6] === f.c) tipos[it.p[7]] = 1;
+      if (!f.t || it.p[7] === f.t) cats[it.p[6]] = 1;
+    });
+    [].forEach.call(fTipo.options, function (o) { o.hidden = !!o.value && !tipos[o.value]; });
+    [].forEach.call(fCat.options, function (o) { o.hidden = !!o.value && !cats[o.value]; });
+  }
   function mostrar() {
-    var t = q.value.trim(), ini = document.getElementById('inicial'), fixo = document.getElementById('nao-achou-fixo');
-    if (!t) { ul.innerHTML = ''; info.textContent = ''; na.hidden = true; if (ini) ini.style.display = ''; if (fixo) fixo.style.display = ''; return; }
+    var t = q.value.trim(), f = filtro(), ini = document.getElementById('inicial'), fixo = document.getElementById('nao-achou-fixo');
+    if (fLimpar) fLimpar.hidden = !(f.c || f.t);
+    if (!t && !f.c && !f.t) { ul.innerHTML = ''; info.textContent = ''; na.hidden = true; if (ini) ini.style.display = ''; if (fixo) fixo.style.display = ''; ajustarOpcoes(); return; }
     if (ini) ini.style.display = 'none'; if (fixo) fixo.style.display = 'none';
     if (!dados) {
       info.textContent = 'Carregando…';
       if (!carregando) { carregando = true; fetch(R + 'busca.json').then(function (r) { return r.json(); }).then(function (j) { dados = j.map(preparar); mostrar(); }); }
       return;
     }
-    var res = buscar(dados, t, 200);
-    info.textContent = res.length ? (res.length >= 200 ? 'Mostrando os 200 resultados mais parecidos — digite mais detalhes para refinar' : res.length + ' resultado(s)') : '';
+    ajustarOpcoes();
+    var base = (f.c || f.t) ? dados.filter(function (it) { return (!f.c || it.p[6] === f.c) && (!f.t || it.p[7] === f.t); }) : dados;
+    var res;
+    if (t) {
+      res = buscar(base, t, 200);
+      info.textContent = res.length ? (res.length >= 200 ? 'Mostrando os 200 resultados mais parecidos — digite mais detalhes para refinar' : res.length + ' resultado(s)') : '';
+    } else {                                  // só filtros: peças com estoque primeiro
+      res = base.map(function (it) { return it.p; }).sort(function (a, b) { return (b[5] > 0) - (a[5] > 0); });
+      var total = res.length; res = res.slice(0, 300);
+      info.textContent = total.toLocaleString('pt-BR') + ' peça(s)' + (total > 300 ? ' — mostrando 300; digite uma referência ou nome para refinar' : '');
+    }
     ul.innerHTML = res.map(linha).join('');
     na.hidden = res.length > 0;
     if (!res.length && naWa) naWa.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent('Olá! Procurei a peça "' + t + '" no catálogo da ' + (cfg.empresa || '') + ' e não encontrei. Vocês conseguem verificar a disponibilidade?');
   }
   var tm; q.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(mostrar, 150); });
+  if (fCat) fCat.addEventListener('change', mostrar);
+  if (fTipo) fTipo.addEventListener('change', mostrar);
+  if (fLimpar) fLimpar.addEventListener('click', function () { fCat.value = ''; fTipo.value = ''; mostrar(); });
   var u = new URLSearchParams(location.search).get('q'); if (u) { q.value = u; mostrar(); }
 })(typeof window !== 'undefined' ? window : globalThis);
