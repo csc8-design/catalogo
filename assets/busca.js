@@ -125,6 +125,13 @@
   if (typeof document === 'undefined') return;
   var cfg = window.CBMAQ || {}, R = cfg.raiz || '';
   var q = document.getElementById('q'); if (!q) return;
+  // botão "Pesquise sua peça": sobe até a busca do topo e já deixa pronta para digitar
+  var irBusca = document.getElementById('ir-busca');
+  if (irBusca) irBusca.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    q.focus({ preventScroll: true });
+    var cx = q.form || q; cx.classList.remove('destaque'); void cx.offsetWidth; cx.classList.add('destaque');
+  });
   var ul = document.getElementById('resultados'); if (!ul) return;   // páginas sem resultados: a busca do topo leva para a inicial
   var info = document.getElementById('info');
   var na = document.getElementById('nao-achou'), naWa = document.getElementById('nao-achou-wa');

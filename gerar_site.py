@@ -639,6 +639,7 @@ def catalogo(produtos, r, h1, sub=None, populares=False):
   <h1>{E(h1)}</h1>
   <p>{E(sub)}</p>
   <p class="dica-busca"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Use a busca no topo da página: pesquise pelo <strong>nome</strong>, pela <strong>referência</strong>, pela <strong>categoria</strong> ou pela <strong>marca</strong> da peça.</p>
+  <p class="centro-btn"><button type="button" id="ir-busca" class="btn btn-busca"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Pesquise sua peça</button></p>
   {numeros_catalogo(produtos)}
   <p class="trabalhamos">Trabalhamos com: {marcas}</p>
 </section>
