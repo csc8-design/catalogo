@@ -75,7 +75,7 @@ def ler_produtos(caminho):
 
     produtos, vistos, por_ref = [], set(), {}
     for r in regs:
-        cod, nome = r.get("codigo", "").strip(), r.get("nome", "").strip()
+        cod, nome = r.get("codigo", "").strip(), re.sub(r"^[\s\-–—.]+", "", r.get("nome", "")).strip()
         ref = r.get("referencia", "").strip() or cod
         if not ref or not nome:
             continue
@@ -338,15 +338,15 @@ def selo_estoque(p):
 
 
 def etiquetas(p):
-    """Selos separados: Categoria (azul) e Tipo de peça (verde-água). Só mostra os que existem."""
+    """Categoria e Tipo de peça em texto cinza discreto. Só mostra os que existem."""
     cat, tipo = p.get("categoria", ""), p.get("tipo", "")
     if cat and tipo and cat.lower() == tipo.lower():
         tipo = ""
     selos = ""
     if cat:
-        selos += f'<span class="tag cat"><small>Categoria</small>{E(cat)}</span>'
+        selos += f'<span class="tag"><small>Categoria:</small> {E(cat)}</span>'
     if tipo:
-        selos += f'<span class="tag tipo"><small>Tipo de peça</small>{E(tipo)}</span>'
+        selos += f'<span class="tag"><small>Tipo de peça:</small> {E(tipo)}</span>'
     return f'<div class="tags">{selos}</div>' if selos else ""
 
 

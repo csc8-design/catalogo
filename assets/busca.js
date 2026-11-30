@@ -132,8 +132,8 @@
   function etiquetas(p) {
     var cat = p[6] || '', tipo = p[7] || '', s = '';
     if (cat && tipo && cat.toLowerCase() === tipo.toLowerCase()) tipo = '';
-    if (cat) s += '<span class="tag cat"><small>Categoria</small>' + esc(cat) + '</span>';
-    if (tipo) s += '<span class="tag tipo"><small>Tipo de peça</small>' + esc(tipo) + '</span>';
+    if (cat) s += '<span class="tag"><small>Categoria:</small> ' + esc(cat) + '</span>';
+    if (tipo) s += '<span class="tag"><small>Tipo de peça:</small> ' + esc(tipo) + '</span>';
     return s ? '<div class="tags">' + s + '</div>' : '';
   }
   function linha(p) {

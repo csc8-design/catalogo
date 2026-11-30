@@ -4,7 +4,7 @@ Lê o estoque do Dealernet com a consulta_estoque.sql e envia para o Supabase (t
 Só sai da empresa: referência, código, nome, categoria e saldo. Nada de preço, custo ou cliente.
 Uso:  python exportar_estoque.py            (envia ao Supabase)
       python exportar_estoque.py --csv      (só gera produtos.csv, para conferir)"""
-import csv, json, os, sys, urllib.request
+import csv, json, os, re, sys, urllib.request
 from datetime import datetime
 from comum import conectar, PASTA, rotulo_publico
 
@@ -19,7 +19,7 @@ linhas = []
 for r in cur.fetchall():
     r = {k.lower(): v for k, v in r.items()}
     ref = str(r.get("referencia") or r.get("codigo") or "").strip()
-    nome = " ".join(str(r.get("nome") or "").split())
+    nome = re.sub(r"^[\s\-–—.]+", "", " ".join(str(r.get("nome") or "").split()))   # tira "-" do início
     if not ref or not nome:
         continue
     est = r.get("estoque") or 0
