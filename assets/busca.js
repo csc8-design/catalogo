@@ -129,9 +129,17 @@
   var na = document.getElementById('nao-achou'), naWa = document.getElementById('nao-achou-wa');
   var dados = null, carregando = false;
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function etiquetas(p) {
+    var it = [p[6], p[7]].filter(Boolean);
+    if (it.length === 2) {
+      var a = it[0].toLowerCase(), b = it[1].toLowerCase();
+      if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) it = [a.length >= b.length ? it[0] : it[1]];
+    }
+    return it.length ? '<span class="tags">' + it.map(esc).join(' · ') + '</span>' : '';
+  }
   function linha(p) {
     var m = encodeURIComponent((cfg.tpl || '').replace('{produto}', p[1]).replace('{codigo}', p[0]).replace('{referencia}', p[0]));
-    return '<li><a class="nome" href="' + R + 'p/' + p[3] + '.html"><span class="ref">' + esc(p[0]) + '</span> ' + esc(p[1]) + '</a>' +
+    return '<li><a class="nome" href="' + R + 'p/' + p[3] + '.html"><span class="ref">' + esc(p[0]) + '</span> ' + esc(p[1]) + etiquetas(p) + '</a>' +
       (p[5] > 0 ? '<span class="estoque">' + p[5].toLocaleString('pt-BR') + ' em estoque</span>' : '') +
       '<a class="btn-wa mini" target="_blank" rel="noopener" href="https://wa.me/' + cfg.wa + '?text=' + m + '">' + (cfg.ico || '') + '<span>Consultar</span></a></li>';
   }

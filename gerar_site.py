@@ -92,7 +92,8 @@ def ler_produtos(caminho):
             "referencia": ref, "ref_compacta": re.sub(r"[^0-9A-Za-z]", "", ref).upper(),
             "codigo": cod, "nome": nome, "slug": s,
             "marca": r.get("marca", "").strip(),
-            "categoria": r.get("categoria", "").strip() or "Outros",
+            "categoria": r.get("categoria", "").strip(),          # "Categoria" no site (pode ficar vazia)
+            "tipo": r.get("tipo", "").strip(),                    # "Tipo de peça" no site (pode ficar vazio)
             "aplicacao": r.get("aplicacao", "").strip(),
             "imagem": r.get("imagem", "").strip(),
             "estoque": num_estoque(r.get("estoque", "")),
@@ -334,8 +335,16 @@ def selo_estoque(p):
     return f'<span class="estoque">{fmt(p["estoque"])} em estoque</span>' if p["estoque"] > 0 else ""
 
 
+def etiquetas(p):
+    """Categoria e Tipo de peça em uma linha discreta (só os que existem; não repete se forem iguais)."""
+    itens = [x for x in (p.get("categoria"), p.get("tipo")) if x]
+    if len(itens) == 2 and (itens[0].lower() in itens[1].lower() or itens[1].lower() in itens[0].lower()):
+        itens = [max(itens, key=len)]
+    return f'<span class="tags">{" · ".join(E(x) for x in itens)}</span>' if itens else ""
+
+
 def linha_produto(p, r):
-    return (f'<li><a class="nome" href="{r}p/{p["slug"]}.html"><span class="ref">{E(p["referencia"])}</span> {E(p["nome"])}</a>'
+    return (f'<li><a class="nome" href="{r}p/{p["slug"]}.html"><span class="ref">{E(p["referencia"])}</span> {E(p["nome"])}{etiquetas(p)}</a>'
             f'{selo_estoque(p)}'
             f'<a class="btn-wa mini" href="{link_whats(p)}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar</span></a></li>')
 
@@ -369,7 +378,7 @@ def gerar(produtos):
     emp, urls = CFG["empresa"], []
     cats = {}
     for p in produtos:
-        cats.setdefault(p["categoria"], []).append(p)
+        cats.setdefault(p["categoria"] or p["tipo"] or "Outros", []).append(p)
 
     def salvar(rel, conteudo, prioridade="0.5"):
         open(os.path.join(OUT, rel), "w", encoding="utf-8").write(conteudo)
@@ -380,25 +389,29 @@ def gerar(produtos):
         desc = f"Referência {p['referencia']} – {p['nome']}" + "" + \
                (f". {unidades(p['estoque'])} em estoque na {emp}. Consulte o preço pelo WhatsApp." if p["estoque"] > 0
                 else f". Consulte preço e disponibilidade com a {emp} pelo WhatsApp.")
-        relacionados = [x for x in cats[p["categoria"]] if x is not p][:8]
+        grupo = p["categoria"] or p["tipo"] or "Outros"
+        relacionados = [x for x in cats[grupo] if x is not p][:8]
         img = f'<img class="foto" src="{E(p["imagem"])}" alt="{E(p["nome"])}" loading="lazy">' if p["imagem"] else ""
         alt = p["ref_compacta"] if p["ref_compacta"] != p["referencia"] else ""
         cod_int = p["codigo"] if p["codigo"] and p["codigo"] != p["referencia"] else ""
-        dados = [("Referência", p["referencia"]), ("Referência alternativa", alt), ("Código interno", cod_int), ("Categoria", p["categoria"]), ("Aplicação", p["aplicacao"])]
+        dados = [("Referência", p["referencia"]), ("Referência alternativa", alt), ("Código interno", cod_int), ("Categoria", p["categoria"]), ("Tipo de peça", p["tipo"]), ("Aplicação", p["aplicacao"])]
         tabela = "".join(f"<tr><th>{k}</th><td>{E(v)}</td></tr>" for k, v in dados if v)
         corpo = f"""
-<nav class="trilha"><a href="../index.html">Início</a> › {E(p['categoria'])} › Ref. {E(p['referencia'])}</nav>
+<nav class="trilha"><a href="../index.html">Início</a> › {(E(p['categoria']) + ' › ') if p['categoria'] else ''}Ref. {E(p['referencia'])}</nav>
 <article class="produto">{img}
   <div><p class="ref-rotulo">Referência</p><h1><span class="h1-ref">{E(p['referencia'])}</span> {E(p["nome"])}</h1>
+  {('<p class="chips">' + ''.join(f'<span class="chip"><small>{k}</small> {E(v)}</span>' for k, v in (("Categoria", p["categoria"]), ("Tipo de peça", p["tipo"])) if v) + '</p>') if (p["categoria"] or p["tipo"]) else ''}
   
   {f'<p class="estoque grande">{unidades(p["estoque"])} em estoque</p>' if p["estoque"] > 0 else ''}
   <a class="btn-wa grande" href="{link_whats(p)}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar no WhatsApp</span></a>
   <p class="aviso">Resposta rápida de um consultor {E(emp)} · {E(CFG['horario'])}</p>
   <table class="ficha">{tabela}</table></div>
 </article>
-{(cabecalho_secao('Outros produtos em ' + p['categoria']) + '<ul class="lista">' + ''.join(linha_produto(x, '../') for x in relacionados) + '</ul>') if relacionados else ''}"""
+{(cabecalho_secao('Outros produtos em ' + grupo if grupo != 'Outros' else 'Outros produtos') + '<ul class="lista">' + ''.join(linha_produto(x, '../') for x in relacionados) + '</ul>') if relacionados else ''}"""
         ld = {"@context": "https://schema.org", "@type": "Product", "name": titulo(p), "sku": p["codigo"] or p["referencia"], "mpn": p["referencia"],
-              "category": p["categoria"], "description": desc}
+              "description": desc}
+        if p["categoria"] or p["tipo"]:
+            ld["category"] = " > ".join(x for x in (p["categoria"], p["tipo"]) if x)
         if p["imagem"]:
             ld["image"] = p["imagem"]
         salvar(f"p/{p['slug']}.html", pagina(f"{titulo(p)} | {emp}", desc, f"p/{p['slug']}.html", corpo, 1, ld, rodape_completo=False,
@@ -433,7 +446,8 @@ def gerar(produtos):
     gerar_paginas_seo(produtos, salvar)
 
     # --- índice de busca (leve) + home
-    idx = [[p["referencia"], p["nome"], "", p["slug"], p["codigo"] if p["codigo"] != p["referencia"] else "", p["estoque"]] for p in produtos]
+    idx = [[p["referencia"], p["nome"], "", p["slug"], p["codigo"] if p["codigo"] != p["referencia"] else "", p["estoque"],
+            p["categoria"], p["tipo"]] for p in produtos]
     json.dump(idx, open(os.path.join(OUT, "busca.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     corpo = carrossel() + catalogo(produtos, "", "Catálogo de Peças", populares=True)
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": emp, "url": CFG["dominio"],

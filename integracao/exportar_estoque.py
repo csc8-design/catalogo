@@ -6,7 +6,7 @@ Uso:  python exportar_estoque.py            (envia ao Supabase)
       python exportar_estoque.py --csv      (só gera produtos.csv, para conferir)"""
 import csv, json, os, sys, urllib.request
 from datetime import datetime
-from comum import conectar, PASTA
+from comum import conectar, PASTA, rotulo_publico
 
 MINIMO = 100  # trava: se vier menos que isso, algo deu errado e nada é enviado
 
@@ -24,7 +24,8 @@ for r in cur.fetchall():
         continue
     est = r.get("estoque") or 0
     linhas.append({"referencia": ref, "codigo": str(r.get("codigo") or "").strip(), "nome": nome,
-                   "categoria": str(r.get("categoria") or "").strip(), "aplicacao": "",
+                   "categoria": rotulo_publico(r.get("categoria")), "tipo": rotulo_publico(r.get("tipo")),
+                   "aplicacao": "",
                    "estoque": max(0, int(float(est)))})
 print(f"{len(linhas)} produtos lidos do Dealernet")
 # A mesma referência pode estar em mais de um cadastro (ex.: item antigo e item novo da LiuGong).

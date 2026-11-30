@@ -49,6 +49,10 @@ html, body { overflow-x: clip; }
 .lista li:last-child { border-bottom: 0; }
 .lista .nome { font-weight: 700; color: var(--prim); text-decoration: none; }
 .lista .nome:hover { color: var(--sec); }
+.lista .tags { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--mudo); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.chip { font-size: 13px; font-weight: 700; color: var(--prim); background: rgba(5,52,116,.08); padding: 4px 12px; border-radius: 99px; }
+.chip small { font-weight: 600; color: var(--mudo); margin-right: 2px; }
 .ref { display: inline-block; font-weight: 700; color: #000; background: var(--amarelo); padding: 2px 9px; border-radius: 6px; margin-right: 6px; letter-spacing: .3px; }
 .estoque { font-size: 13px; font-weight: 700; color: #177A36; white-space: nowrap; }
 .estoque::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #25B04B; margin-right: 6px; vertical-align: 1px; }
