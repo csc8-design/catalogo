@@ -49,10 +49,9 @@ jobs:
 
       - name: Gerar o site
         env:
-          LIMITE_PRODUTOS: "0"  # TEMPORÁRIO: teste da pasta (sem peças)
+          SO_COM_ESTOQUE: "1"   # TEMPORÁRIO: 1º envio só com as peças em estoque. Remover para publicar tudo.
         run: |
           python gerar_site.py produtos.csv | tee /tmp/gerar.log
-          echo "teste de pasta - execucao ${{ github.run_id }} - $(date -u '+%Y-%m-%d %H:%M:%S') UTC" > site/teste-pasta.txt
           echo "::notice title=Gerar::$(tail -1 /tmp/gerar.log) | $(grep -h 'SO_COM_ESTOQUE\|LIMITE' /tmp/gerar.log | tr '\n' ' ') | arquivos em site/: $(find site -type f | wc -l)"
 
       - name: Salvar histórico de páginas (endereços fixos e produtos removidos)
