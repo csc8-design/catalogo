@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: publicar
-  cancel-in-progress: true   # TEMPORÁRIO: cancela a publicação completa em andamento
+  cancel-in-progress: false
 
 jobs:
   publicar:
@@ -48,8 +48,6 @@ jobs:
           fi
 
       - name: Gerar o site
-        env:
-          SO_COM_ESTOQUE: "1"   # TEMPORÁRIO: 1º envio só com as peças em estoque. Remover para publicar tudo.
         run: |
           python gerar_site.py produtos.csv | tee /tmp/gerar.log
           echo "::notice title=Gerar::$(tail -1 /tmp/gerar.log) | $(grep -h 'SO_COM_ESTOQUE\|LIMITE' /tmp/gerar.log | tr '\n' ' ') | arquivos em site/: $(find site -type f | wc -l)"
