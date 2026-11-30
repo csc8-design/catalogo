@@ -15,7 +15,7 @@ O site é gerado pelo `gerar_site.py` a partir do estoque e publicado na Hosting
 | `.github/workflows/publicar.yml` | Publicação automática na Hostinger |
 
 ## Publicação automática (GitHub → Hostinger)
-Roda sozinha **a cada alteração no repositório** e **toda segunda-feira às 6h**. Também dá para rodar
+Roda sozinha **a cada alteração no repositório** e **todo dia às 4h** (o estoque chega ao Supabase às 3h). Também dá para rodar
 manualmente em *Actions → Publicar catálogo → Run workflow*.
 
 ### Configurar uma única vez

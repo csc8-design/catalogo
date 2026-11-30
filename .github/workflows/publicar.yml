@@ -1,12 +1,12 @@
 # Gera o catálogo e publica na Hostinger por FTP.
-# Roda: a cada push na branch main, toda segunda-feira às 6h (Brasília) e quando você clicar em "Run workflow".
+# Roda: a cada push na branch main, todo dia às 4h (Brasília), 1h depois do envio do estoque (3h) e quando você clicar em "Run workflow".
 name: Publicar catálogo
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 9 * * 1"   # segunda-feira, 09:00 UTC = 06:00 em Brasília
+    - cron: "0 7 * * *"   # todo dia, 07:00 UTC = 04:00 em Brasília
   workflow_dispatch:
 
 permissions:
