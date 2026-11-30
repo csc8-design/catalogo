@@ -26,12 +26,12 @@
 
   // prepara cada produto uma vez: [referencia, nome, _, slug, codigo, estoque]
   function preparar(p) {
-    var nome = norm(p[1]);
+    var nome = norm(p[1] + ' ' + (p[6] || '') + ' ' + (p[7] || ''));   // nome + categoria + tipo de peça
     return {
       p: p,
       refs: [compacto(p[0]), compacto(p[4] || '')].filter(Boolean),
       nome: nome,
-      nomeC: nome.replace(/[^a-z0-9]/g, ''),
+      nomeC: norm(p[1]).replace(/[^a-z0-9]/g, ''),
       palavras: nome.split(/[^a-z0-9]+/).filter(Boolean)
     };
   }
@@ -125,9 +125,10 @@
   if (typeof document === 'undefined') return;
   var cfg = window.CBMAQ || {}, R = cfg.raiz || '';
   var q = document.getElementById('q'); if (!q) return;
-  var ul = document.getElementById('resultados'), info = document.getElementById('info');
+  var ul = document.getElementById('resultados'); if (!ul) return;   // páginas sem resultados: a busca do topo leva para a inicial
+  var info = document.getElementById('info');
   var na = document.getElementById('nao-achou'), naWa = document.getElementById('nao-achou-wa');
-  var dados = null, carregando = false;
+  var dados = null, carregando = false, rolar = false;
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function etiquetas(p) {
     var cat = p[6] || '', tipo = p[7] || '', s = '';
@@ -155,11 +156,15 @@
     [].forEach.call(fTipo.options, function (o) { o.hidden = !!o.value && !tipos[o.value]; });
     [].forEach.call(fCat.options, function (o) { o.hidden = !!o.value && !cats[o.value]; });
   }
+  var caixaFiltros = document.getElementById('filtros');
   function mostrar() {
-    var t = q.value.trim(), f = filtro(), ini = document.getElementById('inicial'), fixo = document.getElementById('nao-achou-fixo');
+    var t = q.value.trim(), f = filtro(), fixo = document.getElementById('nao-achou-fixo');
     if (fLimpar) fLimpar.hidden = !(f.c || f.t);
-    if (!t && !f.c && !f.t) { ul.innerHTML = ''; info.textContent = ''; na.hidden = true; if (ini) ini.style.display = ''; if (fixo) fixo.style.display = ''; ajustarOpcoes(); return; }
-    if (ini) ini.style.display = 'none'; if (fixo) fixo.style.display = 'none';
+    // os produtos só aparecem com uma busca digitada; os filtros só refinam a busca
+    if (caixaFiltros) caixaFiltros.hidden = !t;
+    document.body.classList.toggle('buscando', !!t);   // durante a busca, esconde banner e números
+    if (!t) { ul.innerHTML = ''; info.textContent = ''; na.hidden = true; if (fixo) fixo.style.display = ''; return; }
+    if (fixo) fixo.style.display = 'none';
     if (!dados) {
       info.textContent = 'Carregando…';
       if (!carregando) { carregando = true; fetch(R + 'busca.json').then(function (r) { return r.json(); }).then(function (j) { dados = j.map(preparar); mostrar(); }); }
@@ -167,22 +172,17 @@
     }
     ajustarOpcoes();
     var base = (f.c || f.t) ? dados.filter(function (it) { return (!f.c || it.p[6] === f.c) && (!f.t || it.p[7] === f.t); }) : dados;
-    var res;
-    if (t) {
-      res = buscar(base, t, 200);
-      info.textContent = res.length ? (res.length >= 200 ? 'Mostrando os 200 resultados mais parecidos — digite mais detalhes para refinar' : res.length + ' resultado(s)') : '';
-    } else {                                  // só filtros: peças com estoque primeiro
-      res = base.map(function (it) { return it.p; }).sort(function (a, b) { return b[5] - a[5]; });   // mais estoque primeiro
-      var total = res.length; res = res.slice(0, 300);
-      info.textContent = total.toLocaleString('pt-BR') + ' peça(s)' + (total > 300 ? ' — mostrando 300; digite uma referência ou nome para refinar' : '');
-    }
+    var res = buscar(base, t, 200);
+    info.textContent = res.length ? (res.length >= 200 ? 'Mostrando os 200 resultados mais parecidos — digite mais detalhes para refinar' : res.length + ' resultado(s)') : '';
     ul.innerHTML = res.map(linha).join('');
+    if (rolar) { rolar = false; (info || ul).scrollIntoView({ block: 'start' }); }   // veio de outra página: mostra os resultados
     na.hidden = res.length > 0;
     if (!res.length && naWa) naWa.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent('Olá! Procurei a peça "' + t + '" no catálogo da ' + (cfg.empresa || '') + ' e não encontrei. Vocês conseguem verificar a disponibilidade?');
   }
   var tm; q.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(mostrar, 150); });
+  if (q.form) q.form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(tm); rolar = true; mostrar(); q.blur(); });
   if (fCat) fCat.addEventListener('change', mostrar);
   if (fTipo) fTipo.addEventListener('change', mostrar);
   if (fLimpar) fLimpar.addEventListener('click', function () { fCat.value = ''; fTipo.value = ''; mostrar(); });
-  var u = new URLSearchParams(location.search).get('q'); if (u) { q.value = u; mostrar(); }
+  var u = new URLSearchParams(location.search).get('q'); if (u) { q.value = u; rolar = true; mostrar(); }
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -151,7 +151,7 @@ def url_maquina(nome):
 
 
 def links_menu(r):
-    return (f'<a href="{r}index.html">Início</a><a href="{r}produtos/1.html">Todos os produtos</a>'
+    return (f'<a href="{r}index.html">Início</a>'
             f'<a href="{r}marcas.html">Marcas</a><a href="{r}maquinas.html">Máquinas</a>'
             f'<a href="{r}quem-somos.html">Quem Somos</a><a href="{link_whats()}" target="_blank" rel="noopener">Contato</a>'
             f'<a href="{E(CFG["site_oficial"])}" target="_blank" rel="noopener">Site oficial</a>'
@@ -288,7 +288,7 @@ def pagina(titulo, descricao, url_rel, corpo, prof=0, jsonld=None, barra="", cla
   <label for="menu-abre" class="hamburguer" aria-label="Abrir menu">{I_MENU}</label>
   <a href="{r}index.html" class="logo"><img src="{r}{E(CFG['logo'])}" alt="{E(CFG['empresa'])}" width="190" height="51"></a>
   <form class="busca" action="{r}index.html" method="get" role="search">
-    <input name="q" type="search" placeholder="Referência ou nome da peça" aria-label="Buscar produto">
+    <input id="q" name="q" type="search" placeholder="Nome, referência ou marca" autocomplete="off" aria-label="Buscar produto">
     <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   </form>
   <a class="btn-wa topo-wa" href="{link_whats()}" target="_blank" rel="noopener">{ICON_WA}<span>Falar com consultor</span></a>
@@ -398,9 +398,6 @@ def gerar(produtos):
     produtos = sorted(produtos, key=lambda p: (-p["estoque"], p["nome"].lower(), p["referencia"]))
 
     emp, urls = CFG["empresa"], []
-    cats = {}
-    for p in produtos:
-        cats.setdefault(p["categoria"] or p["tipo"] or "Outros", []).append(p)
 
     def salvar(rel, conteudo, prioridade="0.5"):
         open(os.path.join(OUT, rel), "w", encoding="utf-8").write(conteudo)
@@ -411,8 +408,6 @@ def gerar(produtos):
         desc = f"Referência {p['referencia']} – {p['nome']}" + "" + \
                (f". {unidades(p['estoque'])} em estoque na {emp}. Consulte o preço pelo WhatsApp." if p["estoque"] > 0
                 else f". Consulte preço e disponibilidade com a {emp} pelo WhatsApp.")
-        grupo = p["categoria"] or p["tipo"] or "Outros"
-        relacionados = [x for x in cats[grupo] if x is not p][:8]
         img = f'<img class="foto" src="{E(p["imagem"])}" alt="{E(p["nome"])}" loading="lazy">' if p["imagem"] else ""
         alt = p["ref_compacta"] if p["ref_compacta"] != p["referencia"] else ""
         cod_int = p["codigo"] if p["codigo"] and p["codigo"] != p["referencia"] else ""
@@ -429,7 +424,7 @@ def gerar(produtos):
   <p class="aviso">Resposta rápida de um consultor {E(emp)} · {E(CFG['horario'])}</p>
   <table class="ficha">{tabela}</table></div>
 </article>
-{(cabecalho_secao('Outros produtos em ' + grupo if grupo != 'Outros' else 'Outros produtos') + '<ul class="lista">' + ''.join(linha_produto(x, '../') for x in relacionados) + '</ul>') if relacionados else ''}"""
+"""
         ld = {"@context": "https://schema.org", "@type": "Product", "name": titulo(p), "sku": p["codigo"] or p["referencia"], "mpn": p["referencia"],
               "description": desc}
         if p["categoria"] or p["tipo"]:
@@ -442,19 +437,13 @@ def gerar(produtos):
                      + f'</div><a class="btn-wa" href="{link_whats(p)}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar</span></a></div>'), "0.6")
 
     # --- lista completa paginada
-    pp = int(CFG.get("produtos_por_pagina", 300))
-    total = max(1, -(-len(produtos) // pp))
-    for n in range(1, total + 1):
-        fatia = produtos[(n - 1) * pp: n * pp]
-        corpo = f"""<div class="pag-tit"><h1>Todos os Produtos</h1><nav class="trilha"><a href="../index.html">Início</a> › Todos os Produtos</nav></div>
-<p class="sub centro-txt">{fmt(len(produtos))} produtos · página {n} de {total} · clique em “Consultar” para falar com um consultor</p>
-{paginacao(n, total, '')}<ul class="lista">{''.join(linha_produto(p, '../') for p in fatia)}</ul>{paginacao(n, total, '')}
-{bloco_nao_achou()}"""
-        salvar(f"produtos/{n}.html", pagina(f"Todos os produtos – página {n} | {emp}", CFG["descricao_site"], f"produtos/{n}.html", corpo, 1), "0.7")
+    # (os produtos só aparecem pela busca; as páginas antigas /produtos/N.html levam para a busca)
+    redir = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">'
+             '<meta http-equiv="refresh" content="0;url=../index.html"><link rel="canonical" href="' + E(CFG["dominio"].rstrip("/") + "/") + '">'
+             '<title>Catálogo de Peças</title></head><body><a href="../index.html">Ir para a busca de peças</a></body></html>')
+    for n in range(1, 81):
+        open(os.path.join(OUT, "produtos", f"{n}.html"), "w", encoding="utf-8").write(redir)
 
-    # --- categorias: apenas informativas (sem link)
-    nomes_cats = CFG.get("categorias") or sorted(cats, key=str.lower)
-    cards = "".join(f'<li>{E(c)}</li>' for c in nomes_cats)
 
     # --- quem somos
     qs = "".join(f"<p>{t}</p>" for t in CFG["quem_somos"])
@@ -632,22 +621,25 @@ def bloco_nao_achou():
             f'<a class="btn-wa grande" href="{link_whats_txt(msg)}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar disponibilidade</span></a></div>')
 
 
+def numeros_catalogo(produtos):
+    """Quantas peças (SKUs) existem e quantas têm estoque, sem listar nenhuma."""
+    total = len(produtos)
+    com = sum(1 for p in produtos if p["estoque"] > 0)
+    tot_txt = f"+{total // 1000} mil" if total >= 2000 else fmt(total)
+    return (f'<div class="contagem"><div><strong>{tot_txt}</strong><span>peças cadastradas (SKUs)</span></div>'
+            f'<div><strong>{fmt(com)}</strong><span>peças com estoque</span></div></div>')
+
+
 def catalogo(produtos, r, h1, sub=None, populares=False):
-    """Busca + lista completa de produtos (usada na página inicial e nas páginas de marca/máquina)."""
+    """Busca de produtos (página inicial e páginas de marca/máquina). Os produtos só aparecem ao pesquisar."""
     sub = sub or "Peças para máquinas pesadas, agrícolas e linha amarela de todas as marcas."
     marcas = " · ".join(f'<a href="{r}{url_marca(m["nome"])}">{E(m["nome"])}</a>' for m in SEO["marcas"][:8]) + f' · <a href="{r}marcas.html">e outras marcas</a>'
     return f"""
 <section class="hero" id="busca">
   <h1>{E(h1)}</h1>
   <p>{E(sub)}</p>
-  <form class="busca grande" onsubmit="return false" role="search">
-    <input id="q" name="q" type="search" placeholder="Referência ou nome da peça" autocomplete="off" aria-label="Buscar produto">
-  </form>
-  <div class="filtros">
-    <label class="f-cat"><span>Categoria</span><select id="f-cat"><option value="">Todas as categorias</option>{opcoes(produtos, "categoria")}</select></label>
-    <label class="f-tipo"><span>Tipo de peça</span><select id="f-tipo"><option value="">Todos os tipos</option>{opcoes(produtos, "tipo")}</select></label>
-    <button type="button" id="f-limpar" class="f-limpar" hidden>Limpar filtros</button>
-  </div>
+  <p class="dica-busca"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Use a busca no topo da página: pesquise pelo <strong>nome</strong>, pela <strong>referência</strong>, pela <strong>categoria</strong> ou pela <strong>marca</strong> da peça.</p>
+  {numeros_catalogo(produtos)}
   <p class="trabalhamos">Trabalhamos com: {marcas}</p>{mais_procurados(r) if populares else ""}
 </section>
 <p id="info" class="sub centro-txt"></p>
@@ -656,10 +648,6 @@ def catalogo(produtos, r, h1, sub=None, populares=False):
   <h2>Peça não encontrada no catálogo</h2>
   <p>Podemos ter em estoque ou trazer direto da fábrica. Fale com um consultor e confirme a disponibilidade.</p>
   <a id="nao-achou-wa" class="btn-wa grande" href="{link_whats()}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar disponibilidade</span></a>
-</div>
-<div id="inicial">
-  <ul class="lista">{''.join(linha_produto(p, r) for p in produtos[:60])}</ul>
-  <p class="centro"><a class="btn" href="{r}produtos/1.html">Ver todos os {fmt(len(produtos))} produtos</a></p>
 </div>
 {bloco_nao_achou()}
 <script>window.CBMAQ={{raiz:{json.dumps(r)},wa:{json.dumps(CFG['whatsapp'])},tpl:{json.dumps(CFG['mensagem_whatsapp'])},empresa:{json.dumps(CFG['empresa'])},ico:{json.dumps(ICON_WA)}}};</script>
