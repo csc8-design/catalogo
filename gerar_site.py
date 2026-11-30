@@ -154,7 +154,9 @@ def links_menu(r):
     return (f'<a href="{r}index.html">Início</a><a href="{r}produtos/1.html">Todos os produtos</a>'
             f'<a href="{r}marcas.html">Marcas</a><a href="{r}maquinas.html">Máquinas</a>'
             f'<a href="{r}quem-somos.html">Quem Somos</a><a href="{link_whats()}" target="_blank" rel="noopener">Contato</a>'
-            f'<a href="{E(CFG["site_oficial"])}" target="_blank" rel="noopener">Site oficial</a>')
+            f'<a href="{E(CFG["site_oficial"])}" target="_blank" rel="noopener">Site oficial</a>'
+            + (f'<a href="{E(CFG["loja_online"])}" target="_blank" rel="noopener">Loja Online</a>' if CFG.get("loja_online") else "")
+            + (f'<a href="{E(CFG["mercado_livre"])}" target="_blank" rel="noopener">Mercado Livre</a>' if CFG.get("mercado_livre") else ""))
 
 
 I_FACE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.1H7.7v3.6h2.7V22H14v-9.9h2.7l.4-3.6H14z"/></svg>'
