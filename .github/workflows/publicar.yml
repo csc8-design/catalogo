@@ -49,7 +49,7 @@ jobs:
 
       - name: Gerar o site
         env:
-          SO_COM_ESTOQUE: "1"   # TEMPORÁRIO: 1º envio só com as peças em estoque. Remover para publicar tudo.
+          LIMITE_PRODUTOS: "0"  # TEMPORÁRIO: teste do FTP só com as páginas fixas (sem peças)
         run: python gerar_site.py produtos.csv
 
       - name: Salvar histórico de páginas (endereços fixos e produtos removidos)
