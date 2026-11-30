@@ -1,0 +1,78 @@
+{
+  "empresa": "CBMaq",
+  "dominio": "https://catalogo.cbmaq.com.br",
+  "whatsapp": "5561999834952",
+  "mensagem_whatsapp": "Olá! Vim pelo catálogo da CBMaq e gostaria de consultar preço e disponibilidade da referência {referencia} – {produto}",
+  "logo": "assets/logo.png",
+  "cor_primaria": "#053474",
+  "cor_secundaria": "#3498db",
+  "slogan": "Peças para linha amarela e agrícola — Mahindra, Weichai, Muller e muito mais",
+  "descricao_site": "Catálogo completo de peças CBMaq para máquinas pesadas, linha amarela e agrícola: Mahindra, Weichai, Muller e mais. Consulte preço e disponibilidade pelo WhatsApp.",
+  "produtos_por_pagina": 300,
+  "whatsapp_exibicao": "(61) 99983-4952",
+  "telefone": "(61) 3204-0909",
+  "email": "comunicacao@cbmaq.com.br",
+  "endereco": "SCIA, Quadra 14 Conjunto 11 Lote 04 - Zona Industrial, Brasília - DF, 71250-155",
+  "horario": "Seg a Sex das 08h às 18h",
+  "cnpj": "11239764000150",
+  "faixa": [
+    "Atendimento pelo WhatsApp (61) 99983-4952",
+    "Entrega Expressa 24h-72h",
+    "Logística Própria CBMaq"
+  ],
+  "sobre": "Com mais de 60 anos de experiência, contamos com um dos maiores e mais organizados estoques de peças para máquinas pesadas da região. Nosso centro de distribuição utiliza tecnologia avançada para garantir precisão, agilidade na separação e entregas rápidas para todo o Brasil.",
+  "destaques": [
+    [
+      "60 anos",
+      "de experiência no mercado"
+    ],
+    [
+      "+5.000",
+      "clientes atendidos em todo o Brasil"
+    ],
+    [
+      "24h-72h",
+      "entrega expressa"
+    ],
+    [
+      "Logística",
+      "própria CBMaq"
+    ]
+  ],
+  "site_oficial": "https://cbmaq.com.br",
+  "instagram": "https://instagram.com/cbmaq_",
+  "categorias": [],
+  "quem_somos_titulo": "CBMaq: experiência, confiança e atendimento próximo",
+  "quem_somos": [
+    "Há mais de <strong>60 anos de experiência acumulada</strong> de sua equipe e liderança nos mercados de máquinas, tratores, peças e serviços.",
+    "Atendemos clientes do agronegócio, construção civil, infraestrutura, setor público e geração de energia, oferecendo soluções multimarcas com qualidade, segurança e produtividade.",
+    "Contamos com uma equipe dedicada e disponível para prestar um atendimento ágil, próximo e confiável, desde a escolha do equipamento até o suporte de pós-vendas.",
+    "<strong>Mais de 5.000 clientes atendidos em todo o Brasil.</strong>"
+  ],
+  "facebook": "https://www.facebook.com/cbmaqoficial",
+  "youtube": "https://www.youtube.com/@cbmaqdistribuidorliugong5118",
+  "banners": [
+    {
+      "alt": "Toda a linha de peças Mahindra",
+      "busca": "mahindra",
+      "computador": "assets/banners/mahindra-pc.webp",
+      "celular": "assets/banners/mahindra-cel.webp"
+    },
+    {
+      "alt": "Peças Lovol",
+      "busca": "lovol",
+      "computador": "assets/banners/lovol-pc.webp",
+      "celular": "assets/banners/lovol-cel.webp"
+    },
+    {
+      "alt": "Motores Weichai",
+      "busca": "weichai",
+      "computador": "assets/banners/weichai-pc.webp",
+      "celular": "assets/banners/weichai-cel.webp",
+      "fundo_branco": true
+    }
+  ],
+  "ga4_id": "",
+  "supabase_url": "",
+  "supabase_chave_publica": ""
+}

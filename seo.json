@@ -1,0 +1,1912 @@
+{
+ "_ajuda": "Marcas e máquinas que ganham página própria no Google. Para incluir uma marca, copie uma linha e troque o nome. 'tipo' escolhe o texto: maquinas, motores, filtros, pneus, lubrificantes, rolamentos, eletrica, pecas. 'busca' = palavras que identificam os produtos dessa marca/máquina no nome, marca ou aplicação.",
+ "marcas": [
+  {
+   "nome": "Mahindra",
+   "tipo": "maquinas",
+   "destaque": true,
+   "equip": "tratores e implementos agrícolas"
+  },
+  {
+   "nome": "Lovol",
+   "tipo": "maquinas",
+   "destaque": true,
+   "equip": "tratores, escavadeiras, pás carregadeiras e colheitadeiras"
+  },
+  {
+   "nome": "Weichai",
+   "tipo": "motores",
+   "destaque": true
+  },
+  {
+   "nome": "Manitou",
+   "tipo": "maquinas",
+   "equip": "manipuladores telescópicos e empilhadeiras"
+  },
+  {
+   "nome": "LiuGong",
+   "tipo": "maquinas",
+   "destaque": true,
+   "equip": "pás carregadeiras, escavadeiras, motoniveladoras e rolos compactadores"
+  },
+  {
+   "nome": "Muller",
+   "tipo": "pecas",
+   "destaque": true,
+   "busca": [
+    "muller",
+    "müller"
+   ],
+   "equip": "comandos hidráulicos e componentes"
+  },
+  {
+   "nome": "Bobcat",
+   "tipo": "maquinas",
+   "equip": "minicarregadeiras e miniescavadeiras"
+  },
+  {
+   "nome": "Donaldson",
+   "tipo": "filtros"
+  },
+  {
+   "nome": "Fleetguard",
+   "tipo": "filtros"
+  },
+  {
+   "nome": "XGMA",
+   "tipo": "maquinas",
+   "equip": "pás carregadeiras e escavadeiras"
+  },
+  {
+   "nome": "Mann Filter",
+   "tipo": "filtros",
+   "busca": [
+    "mann"
+   ]
+  },
+  {
+   "nome": "Camso",
+   "tipo": "pneus"
+  },
+  {
+   "nome": "New Holland",
+   "tipo": "maquinas",
+   "equip": "tratores, colheitadeiras e máquinas de construção"
+  },
+  {
+   "nome": "Maggion",
+   "tipo": "pneus"
+  },
+  {
+   "nome": "Tecfil",
+   "tipo": "filtros"
+  },
+  {
+   "nome": "Dynapac",
+   "tipo": "maquinas",
+   "equip": "rolos compactadores e pavimentadoras"
+  },
+  {
+   "nome": "Michelin",
+   "tipo": "pneus"
+  },
+  {
+   "nome": "Parker",
+   "tipo": "filtros"
+  },
+  {
+   "nome": "Caterpillar",
+   "tipo": "maquinas",
+   "busca": [
+    "caterpillar",
+    "cat "
+   ],
+   "equip": "máquinas da linha amarela"
+  },
+  {
+   "nome": "YTO",
+   "tipo": "maquinas",
+   "equip": "tratores e máquinas agrícolas"
+  },
+  {
+   "nome": "JCB",
+   "tipo": "maquinas",
+   "equip": "retroescavadeiras, manipuladores e carregadeiras"
+  },
+  {
+   "nome": "Massey Ferguson",
+   "tipo": "maquinas",
+   "equip": "tratores e colheitadeiras"
+  },
+  {
+   "nome": "Kubota",
+   "tipo": "maquinas",
+   "equip": "tratores, miniescavadeiras e motores"
+  },
+  {
+   "nome": "Mahle",
+   "tipo": "filtros"
+  },
+  {
+   "nome": "Unifilter",
+   "tipo": "filtros"
+  },
+  {
+   "nome": "Mobil",
+   "tipo": "lubrificantes"
+  },
+  {
+   "nome": "Tunap",
+   "tipo": "lubrificantes"
+  },
+  {
+   "nome": "NTN",
+   "tipo": "rolamentos"
+  },
+  {
+   "nome": "Gates",
+   "tipo": "rolamentos"
+  },
+  {
+   "nome": "Heliar",
+   "tipo": "eletrica"
+  },
+  {
+   "nome": "Gauss",
+   "tipo": "eletrica"
+  },
+  {
+   "nome": "Brascom",
+   "tipo": "eletrica"
+  },
+  {
+   "nome": "Toyama",
+   "tipo": "pecas",
+   "equip": "motores estacionários e equipamentos"
+  },
+  {
+   "nome": "Mirador",
+   "tipo": "pecas",
+   "equip": "peças de reposição"
+  }
+ ],
+ "maquinas": [
+  {
+   "nome": "Trator",
+   "plural": "tratores",
+   "linha": "agrícola",
+   "busca": [
+    "trator",
+    "tratores"
+   ]
+  },
+  {
+   "nome": "Pá Carregadeira",
+   "plural": "pás carregadeiras",
+   "linha": "amarela",
+   "busca": [
+    "carregadeira",
+    "pa carregadeira",
+    "pá carregadeira",
+    "wheel loader"
+   ]
+  },
+  {
+   "nome": "Escavadeira Hidráulica",
+   "plural": "escavadeiras hidráulicas",
+   "linha": "amarela",
+   "busca": [
+    "escavadeira",
+    "excavator",
+    "rompedor"
+   ]
+  },
+  {
+   "nome": "Retroescavadeira",
+   "plural": "retroescavadeiras",
+   "linha": "amarela",
+   "busca": [
+    "retroescavadeira",
+    "retro"
+   ]
+  },
+  {
+   "nome": "Minicarregadeira",
+   "plural": "minicarregadeiras",
+   "linha": "amarela",
+   "busca": [
+    "minicarregadeira",
+    "mini carregadeira",
+    "skid"
+   ]
+  },
+  {
+   "nome": "Motoniveladora",
+   "plural": "motoniveladoras",
+   "linha": "amarela",
+   "busca": [
+    "motoniveladora",
+    "patrol"
+   ]
+  },
+  {
+   "nome": "Rolo Compactador",
+   "plural": "rolos compactadores",
+   "linha": "amarela",
+   "busca": [
+    "rolo compactador",
+    "compactador"
+   ]
+  },
+  {
+   "nome": "Colheitadeira",
+   "plural": "colheitadeiras",
+   "linha": "agrícola",
+   "busca": [
+    "colheitadeira",
+    "colhedora"
+   ]
+  },
+  {
+   "nome": "Manipulador Telescópico",
+   "plural": "manipuladores telescópicos e empilhadeiras",
+   "linha": "amarela",
+   "busca": [
+    "manipulador",
+    "empilhadeira",
+    "telescopico",
+    "telescópico"
+   ]
+  },
+  {
+   "nome": "Implemento Agrícola",
+   "plural": "implementos agrícolas",
+   "linha": "agrícola",
+   "busca": [
+    "implemento",
+    "grade",
+    "plantadeira",
+    "pulverizador",
+    "roçadeira"
+   ]
+  },
+  {
+   "nome": "Motor Diesel",
+   "plural": "motores diesel",
+   "linha": "motores",
+   "busca": [
+    "motor",
+    "diesel"
+   ]
+  }
+ ],
+ "tipos_peca": [
+  {
+   "nome": "Junta do Cabeçote",
+   "para": "tratores, máquinas pesadas e motores diesel"
+  },
+  {
+   "nome": "Bomba Hidráulica",
+   "para": "tratores, escavadeiras, pás carregadeiras e retroescavadeiras"
+  },
+  {
+   "nome": "Filtro para Trator",
+   "para": "tratores e máquinas agrícolas",
+   "titulo": "Filtro para Trator – Óleo, Combustível, Ar e Hidráulico"
+  },
+  {
+   "nome": "Peças de Trator",
+   "para": "tratores de todas as marcas"
+  },
+  {
+   "nome": "Filtro Hidráulico",
+   "para": "máquinas pesadas, tratores e linha amarela"
+  },
+  {
+   "nome": "Peças Agrícolas",
+   "para": "tratores, colheitadeiras e implementos"
+  },
+  {
+   "nome": "Esteira de Escavadeira",
+   "para": "escavadeiras e máquinas sobre esteiras"
+  },
+  {
+   "nome": "Alternador para Trator",
+   "para": "tratores e máquinas pesadas"
+  },
+  {
+   "nome": "Bomba Injetora para Trator",
+   "para": "tratores e motores diesel"
+  },
+  {
+   "nome": "Mangueira Hidráulica",
+   "para": "máquinas pesadas, tratores e implementos"
+  },
+  {
+   "nome": "Peças de Motor Diesel",
+   "para": "motores diesel de máquinas pesadas, tratores e geradores"
+  },
+  {
+   "nome": "Bomba Hidráulica para Trator",
+   "para": "tratores agrícolas"
+  },
+  {
+   "nome": "Motor de Partida para Trator",
+   "para": "tratores e máquinas pesadas"
+  },
+  {
+   "nome": "Comando Hidráulico",
+   "para": "tratores, escavadeiras e pás carregadeiras"
+  },
+  {
+   "nome": "Pino e Bucha",
+   "para": "escavadeiras, retroescavadeiras e pás carregadeiras"
+  },
+  {
+   "nome": "Cilindro Hidráulico",
+   "para": "máquinas pesadas e implementos"
+  },
+  {
+   "nome": "Embreagem de Trator",
+   "para": "tratores agrícolas"
+  },
+  {
+   "nome": "Radiador de Trator",
+   "para": "tratores e máquinas pesadas"
+  },
+  {
+   "nome": "Filtro de Óleo para Trator",
+   "para": "tratores e motores diesel"
+  },
+  {
+   "nome": "Rolamento para Trator",
+   "para": "tratores e máquinas agrícolas"
+  },
+  {
+   "nome": "Filtro de Combustível para Trator",
+   "para": "tratores e motores diesel"
+  },
+  {
+   "nome": "Dente de Caçamba",
+   "para": "escavadeiras, retroescavadeiras e pás carregadeiras"
+  },
+  {
+   "nome": "Kit Embreagem para Trator",
+   "para": "tratores agrícolas"
+  },
+  {
+   "nome": "Peças de Escavadeira",
+   "para": "escavadeiras hidráulicas"
+  },
+  {
+   "nome": "Peças de Retroescavadeira",
+   "para": "retroescavadeiras"
+  },
+  {
+   "nome": "Peças Linha Amarela",
+   "para": "máquinas de construção e mineração"
+  },
+  {
+   "nome": "Peças para Máquinas Pesadas",
+   "para": "máquinas pesadas, agrícolas e de construção"
+  }
+ ],
+ "modelos": [
+  {
+   "marca": "Lovol",
+   "modelo": "TE254",
+   "tipo": "trator",
+   "alias": "Lovol 254",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TE504",
+   "tipo": "trator",
+   "alias": "Lovol 504",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TEF604",
+   "tipo": "trator",
+   "alias": "Lovol 604",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TH754",
+   "tipo": "trator",
+   "alias": "Lovol 754",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TH854",
+   "tipo": "trator",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TH904",
+   "tipo": "trator",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TD1304",
+   "tipo": "trator",
+   "alias": "Lovol 1304",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TD1454",
+   "tipo": "trator",
+   "alias": "Lovol 1454",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "P4110",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "P7240",
+   "tipo": "trator",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "M1004",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "revendas / exterior"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "M1104",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "revendas / exterior"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TN2604",
+   "tipo": "trator",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TR1504",
+   "tipo": "trator",
+   "alias": "Lovol 1504",
+   "prio": 3,
+   "fonte": "revendas / exterior"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TR1804",
+   "tipo": "trator",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TX1104",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "revendas / exterior"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TX1204",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "revendas / exterior"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FL920H",
+   "tipo": "pá carregadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FL936H",
+   "tipo": "pá carregadeira",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FL938H",
+   "tipo": "pá carregadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FL955K",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FL956K",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FL958K",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR18E",
+   "tipo": "escavadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR26F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR30F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR55F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR60E",
+   "tipo": "escavadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR130E",
+   "tipo": "escavadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR150E",
+   "tipo": "escavadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR150F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR200E2",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR215E2",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR215F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR225D",
+   "tipo": "escavadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR245E2",
+   "tipo": "escavadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR245F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR260E2",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR260F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "2025",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "4530",
+   "tipo": "trator",
+   "prio": 1
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "5050",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "6060",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "6065",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "6075",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "6075E",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "6075L",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "6675",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "6675F",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "7095",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "7590",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "8000S",
+   "tipo": "trator",
+   "prio": 1
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "9500S",
+   "tipo": "trator",
+   "prio": 1
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "8110",
+   "tipo": "trator",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "86-110",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "816C",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "818H",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "835H",
+   "tipo": "pá carregadeira",
+   "prio": 1
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "835T",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "838T",
+   "tipo": "pá carregadeira",
+   "prio": 1
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "848H",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "848T",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "856H",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "856HE",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "856T",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "870H",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "870HE",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "886T",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "890T",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "906F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "908E",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "913E",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "915E",
+   "tipo": "escavadeira",
+   "prio": 1
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "918F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "920EES",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "922E",
+   "tipo": "escavadeira",
+   "prio": 1
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "925E",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "933F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "936E",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "939F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "950E",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "975EHD",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "995F",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "9027FE",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "9035E",
+   "tipo": "escavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "4160D",
+   "tipo": "motoniveladora",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "4180D",
+   "tipo": "motoniveladora",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "4215D",
+   "tipo": "motoniveladora",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "6210E",
+   "tipo": "rolo compactador",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "6526E",
+   "tipo": "rolo compactador",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "6612E",
+   "tipo": "rolo compactador",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "6620E",
+   "tipo": "rolo compactador",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "766A",
+   "tipo": "retroescavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "LiuGong",
+   "modelo": "764A",
+   "tipo": "retroescavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG935H",
+   "tipo": "pá carregadeira",
+   "prio": 1
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG815FL",
+   "tipo": "retroescavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "YTO",
+   "modelo": "ME454",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WP4",
+   "tipo": "motor",
+   "prio": 3
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WP6",
+   "tipo": "motor",
+   "prio": 1
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WP7",
+   "tipo": "motor",
+   "prio": 3
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WP10",
+   "tipo": "motor",
+   "prio": 1
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WP12",
+   "tipo": "motor",
+   "prio": 3
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WD10",
+   "tipo": "motor",
+   "prio": 1
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WD615",
+   "tipo": "motor",
+   "prio": 1
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "TD226B",
+   "tipo": "motor",
+   "alias": "Deutz 226B",
+   "prio": 3
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "4035",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "7075",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S450",
+   "tipo": "minicarregadeira",
+   "prio": 1
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S650",
+   "tipo": "minicarregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S570",
+   "tipo": "minicarregadeira",
+   "prio": 1
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S70",
+   "tipo": "minicarregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S130",
+   "tipo": "minicarregadeira",
+   "prio": 1
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S185",
+   "tipo": "minicarregadeira",
+   "prio": 1
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S175",
+   "tipo": "minicarregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S770",
+   "tipo": "minicarregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "S530",
+   "tipo": "minicarregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Bobcat",
+   "modelo": "E35",
+   "tipo": "miniescavadeira",
+   "prio": 3
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MT 625",
+   "tipo": "manipulador telescópico",
+   "prio": 1
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MT 1840",
+   "tipo": "manipulador telescópico",
+   "prio": 3
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MT 1440",
+   "tipo": "manipulador telescópico",
+   "prio": 3
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MT 732",
+   "tipo": "manipulador telescópico",
+   "prio": 3
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MT 932",
+   "tipo": "manipulador telescópico",
+   "prio": 3
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MLT 625",
+   "tipo": "manipulador telescópico",
+   "prio": 1
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MLT 630",
+   "tipo": "manipulador telescópico",
+   "prio": 3
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MLT 634",
+   "tipo": "manipulador telescópico",
+   "prio": 3
+  },
+  {
+   "marca": "Manitou",
+   "modelo": "MLT 741",
+   "tipo": "manipulador telescópico",
+   "prio": 3
+  },
+  {
+   "marca": "Muller",
+   "modelo": "VAP 55",
+   "tipo": "rolo compactador",
+   "prio": 1
+  },
+  {
+   "marca": "Muller",
+   "modelo": "VAP 70",
+   "tipo": "rolo compactador",
+   "prio": 1
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG918",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG932III",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG932H",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG936N",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG955H",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG958H",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG822",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "XGMA",
+   "modelo": "XG836",
+   "tipo": "pá carregadeira",
+   "prio": 3
+  },
+  {
+   "marca": "YTO",
+   "modelo": "X704",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "YTO",
+   "modelo": "X804",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "YTO",
+   "modelo": "X904",
+   "tipo": "trator",
+   "prio": 1
+  },
+  {
+   "marca": "YTO",
+   "modelo": "X1204",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "YTO",
+   "modelo": "X1304",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "YTO",
+   "modelo": "1104",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "YTO",
+   "modelo": "1404",
+   "tipo": "trator",
+   "prio": 1
+  },
+  {
+   "marca": "YTO",
+   "modelo": "1804",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "YTO",
+   "modelo": "ME504",
+   "tipo": "trator",
+   "prio": 3
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WP13",
+   "tipo": "motor",
+   "prio": 1
+  },
+  {
+   "marca": "Weichai",
+   "modelo": "WP4.1",
+   "tipo": "motor",
+   "prio": 3
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TE244",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TE254N",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TE354",
+   "tipo": "trator",
+   "prio": 1,
+   "alias": "Lovol 354",
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TE454",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TE504N",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TE654N",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TEF704",
+   "tipo": "trator",
+   "prio": 2,
+   "alias": "Lovol 704",
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TB504",
+   "tipo": "trator",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TB604",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TB654",
+   "tipo": "trator",
+   "prio": 2,
+   "alias": "Lovol 654",
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TB754",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TH804",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "F4080",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "P4100",
+   "tipo": "trator",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TD1504",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TX1504",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TR2004",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "TR2204",
+   "tipo": "trator",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "GK120",
+   "tipo": "colheitadeira",
+   "prio": 2,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "GM100",
+   "tipo": "colheitadeira",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "RG130",
+   "tipo": "colheitadeira",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FR375F",
+   "tipo": "escavadeira",
+   "prio": 3,
+   "fonte": "catálogo Lovol"
+  },
+  {
+   "marca": "Lovol",
+   "modelo": "FLB468",
+   "tipo": "retroescavadeira",
+   "prio": 3,
+   "fonte": "catálogo Lovol"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "Mitra 200L",
+   "tipo": "pulverizador",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "Mitra 600L",
+   "tipo": "pulverizador",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "Mitra 1500L",
+   "tipo": "pulverizador",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "Mitra 2000L",
+   "tipo": "pulverizador",
+   "prio": 3,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "VX90",
+   "tipo": "retroescavadeira",
+   "prio": 1,
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "OJA 3140",
+   "tipo": "trator",
+   "prio": 1,
+   "alias": "Mahindra 3140",
+   "fonte": "site oficial"
+  },
+  {
+   "marca": "Mahindra",
+   "modelo": "L15",
+   "tipo": "carregador frontal",
+   "prio": 3,
+   "fonte": "site oficial"
+  }
+ ],
+ "buscas": [
+  {
+   "h1": "Peças Trator Lovol",
+   "para": "tratores Lovol",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças Trator Mahindra",
+   "para": "tratores Mahindra",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças Motor Weichai",
+   "para": "motores Weichai",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Filtro Lovol",
+   "para": "tratores e máquinas Lovol: óleo, combustível, ar e hidráulico",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Filtro Mahindra",
+   "para": "tratores Mahindra: óleo, combustível, ar e hidráulico",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Filtro Weichai",
+   "para": "motores Weichai: óleo, combustível e separador de água",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças para Carregadeira LiuGong",
+   "para": "pás carregadeiras LiuGong",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças Escavadeira LiuGong",
+   "para": "escavadeiras LiuGong",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças para Empilhadeira Manitou",
+   "para": "empilhadeiras e manipuladores Manitou",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças Retroescavadeira Manitou",
+   "para": "retroescavadeiras Manitou",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças Rolo Compactador Muller",
+   "para": "rolos compactadores Muller",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças para Bobcat",
+   "para": "minicarregadeiras e miniescavadeiras Bobcat",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Filtro Hidráulico Lovol",
+   "para": "máquinas e tratores Lovol",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Filtro de Ar Lovol",
+   "para": "tratores e máquinas Lovol",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Filtro Trator Lovol",
+   "para": "tratores Lovol",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Bomba Lovol",
+   "para": "tratores e máquinas Lovol: bomba hidráulica, injetora e d'água",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Escavadeira Lovol",
+   "para": "escavadeiras Lovol",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Pá Carregadeira Lovol",
+   "para": "pás carregadeiras Lovol",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Retroescavadeira Lovol",
+   "para": "retroescavadeiras Lovol",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Bomba Mahindra",
+   "para": "tratores Mahindra: bomba hidráulica, injetora e d'água",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Bomba Injetora Weichai",
+   "para": "motores Weichai",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Filtro LiuGong",
+   "para": "máquinas LiuGong",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças para Máquina LiuGong",
+   "para": "máquinas LiuGong",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Filtro Manitou",
+   "para": "manipuladores, empilhadeiras e retroescavadeiras Manitou",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças para Carregadeira XGMA",
+   "para": "pás carregadeiras XGMA",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Filtro Hidráulico XGMA",
+   "para": "máquinas XGMA",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Trator YTO",
+   "para": "tratores YTO",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Bomba Injetora YTO",
+   "para": "tratores YTO",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Filtro Bobcat",
+   "para": "minicarregadeiras Bobcat",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Conversão de Filtros Donaldson e Fleetguard",
+   "para": "conversão e equivalência entre Donaldson, Fleetguard, Mann, Tecfil e originais",
+   "grupo": "filtros",
+   "prio": 1,
+   "titulo": "Conversão de Filtros Donaldson e Fleetguard",
+   "sub": "Tem o código do filtro? Pesquise pela referência Donaldson, Fleetguard, Mann ou original. Não achou? O consultor indica o equivalente:"
+  },
+  {
+   "h1": "Filtros Donaldson",
+   "para": "tratores, máquinas pesadas e motores diesel",
+   "grupo": "filtros",
+   "prio": 2
+  },
+  {
+   "h1": "Filtros Fleetguard",
+   "para": "tratores, máquinas pesadas e motores diesel",
+   "grupo": "filtros",
+   "prio": 2
+  },
+  {
+   "h1": "Filtro Separador de Água Diesel",
+   "para": "motores diesel de tratores e máquinas pesadas",
+   "grupo": "filtros",
+   "prio": 1
+  },
+  {
+   "h1": "Peças para Tratores Agrícolas",
+   "para": "tratores agrícolas de todas as marcas",
+   "grupo": "geral",
+   "prio": 1
+  },
+  {
+   "h1": "Pino e Bucha para Escavadeira",
+   "para": "escavadeiras e retroescavadeiras",
+   "grupo": "geral",
+   "prio": 1
+  },
+  {
+   "h1": "Bucha de Escavadeira",
+   "para": "escavadeiras e retroescavadeiras",
+   "grupo": "geral",
+   "prio": 2
+  },
+  {
+   "h1": "Dente de Caçamba para Retroescavadeira",
+   "para": "retroescavadeiras e pás carregadeiras",
+   "grupo": "geral",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Rolo Compactador",
+   "para": "rolos compactadores Muller, Dynapac e outras marcas",
+   "grupo": "geral",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Motoniveladora",
+   "para": "motoniveladoras LiuGong e outras marcas",
+   "grupo": "geral",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Empilhadeira",
+   "para": "empilhadeiras e manipuladores telescópicos",
+   "grupo": "geral",
+   "prio": 2
+  },
+  {
+   "h1": "Peças para Máquinas Chinesas",
+   "para": "máquinas Lovol, LiuGong, XGMA, YTO, Weichai e outras marcas chinesas",
+   "grupo": "geral",
+   "prio": 2
+  },
+  {
+   "h1": "Peças para Trator Chinês",
+   "para": "tratores Lovol, YTO e outras marcas chinesas",
+   "grupo": "geral",
+   "prio": 2
+  },
+  {
+   "h1": "Loja de Peças de Trator",
+   "para": "tratores e máquinas agrícolas",
+   "grupo": "geral",
+   "prio": 2
+  },
+  {
+   "h1": "Peças de Trator em Brasília",
+   "para": "tratores e máquinas agrícolas, com loja no SCIA, Brasília-DF",
+   "grupo": "local",
+   "prio": 1,
+   "titulo": "Peças de Trator em Brasília – DF"
+  },
+  {
+   "h1": "Peças para Máquinas Pesadas em Brasília",
+   "para": "máquinas pesadas e linha amarela, com loja no SCIA, Brasília-DF",
+   "grupo": "local",
+   "prio": 1
+  },
+  {
+   "h1": "Trator Peças DF",
+   "para": "tratores e máquinas, com loja em Brasília-DF",
+   "grupo": "local",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Linha Amarela em Brasília",
+   "para": "máquinas de construção, com loja em Brasília-DF",
+   "grupo": "local",
+   "prio": 2
+  },
+  {
+   "h1": "Peças de Trator em Goiânia",
+   "para": "tratores e máquinas agrícolas, com entrega em Goiânia e região",
+   "grupo": "local",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Máquinas Pesadas Goiânia",
+   "para": "máquinas pesadas, com entrega em Goiânia e região",
+   "grupo": "local",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Mahindra Goiânia",
+   "para": "tratores Mahindra, com entrega em Goiânia e região",
+   "grupo": "local",
+   "prio": 2
+  },
+  {
+   "h1": "Peças LiuGong Goiânia",
+   "para": "máquinas LiuGong, com entrega em Goiânia e região",
+   "grupo": "local",
+   "prio": 2
+  },
+  {
+   "h1": "Peças XGMA Goiânia",
+   "para": "máquinas XGMA, com entrega em Goiânia e região",
+   "grupo": "local",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Bobcat Goiânia",
+   "para": "minicarregadeiras Bobcat, com entrega em Goiânia e região",
+   "grupo": "local",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Retroescavadeira Mahindra",
+   "para": "retroescavadeira Mahindra VX90",
+   "grupo": "marca",
+   "prio": 1
+  },
+  {
+   "h1": "Peças Pulverizador Mahindra Mitra",
+   "para": "pulverizadores Mahindra by Mitra 200, 600, 1.500 e 2.000 litros",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Colheitadeira Lovol",
+   "para": "colheitadeiras Lovol GK120, GM100 e RG130",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Implementos Lovol",
+   "para": "plantadeiras, semeadoras, arados, enfardadeiras e colhedoras Lovol",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Plantadeira Lovol",
+   "para": "plantadeiras e semeadoras de precisão Lovol",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Trator Lovol TE",
+   "para": "tratores compactos Lovol série TE (TE254, TE354, TE504...)",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Trator Lovol TH",
+   "para": "tratores Lovol série TH (TH754, TH854, TH904)",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Trator Lovol TD",
+   "para": "tratores Lovol série TD (TD1304, TD1454, TD1504)",
+   "grupo": "marca",
+   "prio": 2
+  },
+  {
+   "h1": "Peças Trator Mahindra Linha 6000",
+   "para": "tratores Mahindra 6060, 6065, 6075 e 6075E",
+   "grupo": "marca",
+   "prio": 2
+  }
+ ]
+}

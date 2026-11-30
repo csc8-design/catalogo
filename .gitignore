@@ -1,0 +1,8 @@
+site/
+previa/
+*.zip
+__pycache__/
+.env
+integracao/.env
+integracao/produtos.csv
+integracao/resultado_exploracao.txt

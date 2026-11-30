@@ -1,0 +1,70 @@
+# Gera o catálogo e publica na Hostinger por FTP.
+# Roda: a cada push na branch main, toda segunda-feira às 6h (Brasília) e quando você clicar em "Run workflow".
+name: Publicar catálogo
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 9 * * 1"   # segunda-feira, 09:00 UTC = 06:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write          # para salvar o histórico de produtos (urls_fixas / historico) de volta no repositório
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install openpyxl
+
+      # Quando o Supabase estiver pronto, este passo baixa o estoque atualizado.
+      # Enquanto SUPABASE_URL não existir, usa o produtos.csv do repositório.
+      - name: Baixar estoque do Supabase
+        if: ${{ env.SUPABASE_URL != '' }}
+        run: python baixar_estoque.py produtos.csv
+
+      - name: Conferir o estoque antes de publicar
+        run: |
+          N=$(($(wc -l < produtos.csv) - 1))
+          echo "Produtos no estoque: $N"
+          if [ "$N" -lt 100 ]; then
+            echo "::error::Só $N produtos. Publicação cancelada para não substituir o catálogo por uma lista incompleta."
+            exit 1
+          fi
+
+      - name: Gerar o site
+        run: python gerar_site.py produtos.csv
+
+      - name: Salvar histórico de páginas (endereços fixos e produtos removidos)
+        run: |
+          git config user.name "catalogo-bot"
+          git config user.email "catalogo-bot@users.noreply.github.com"
+          git add urls_fixas.json historico_produtos.json
+          git diff --cached --quiet || (git commit -m "Atualiza histórico de produtos [skip ci]" && git push)
+
+      - name: Enviar para a Hostinger (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./site/
+          server-dir: ${{ secrets.FTP_PASTA }}
+          # só envia o que mudou; NÃO apaga arquivos que já estão na pasta
+          dangerous-clean-slate: false
