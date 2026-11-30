@@ -18,7 +18,7 @@ marca, categoria, aplicacao, imagem, estoque.  Obrigatórias: nome + referencia 
 A REFERÊNCIA é o campo principal: vem sempre na frente do nome, no título da
 página, no endereço (URL) e na busca.
 """
-import csv, json, html, os, re, shutil, sys, unicodedata
+import csv, hashlib, json, html, os, re, shutil, sys, unicodedata
 from datetime import date
 from urllib.parse import quote
 
@@ -29,6 +29,8 @@ E = html.escape
 # Endereço fixo de cada produto: uma vez criado, a URL da referência nunca muda
 # (mesmo que o nome do produto seja editado), para não perder posição no Google.
 ARQ_URLS = os.path.join(BASE, "urls_fixas.json")
+VERSAO = "1"  # definido em gerar()
+
 def ler_json(caminho, padrao):
     try:
         with open(caminho, encoding="utf-8") as f:
@@ -274,7 +276,7 @@ def pagina(titulo, descricao, url_rel, corpo, prof=0, jsonld=None, barra="", cla
 <link rel="icon" href="{r}{E(CFG['logo'])}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/style.css">
+<link rel="stylesheet" href="{r}assets/style.css?v={VERSAO}">
 {ld}
 </head><body class="{('com-barra ' if barra else '') + classe}">
 {SPRITE}
@@ -387,6 +389,11 @@ def gerar(produtos):
     css = re.sub(r"--prim: #[0-9A-Fa-f]{6}", f"--prim: {CFG['cor_primaria']}", css, count=1)
     css = re.sub(r"--sec: #[0-9A-Fa-f]{6}", f"--sec: {CFG['cor_secundaria']}", css, count=1)
     open(os.path.join(OUT, "assets", "style.css"), "w", encoding="utf-8").write(css)
+    global VERSAO   # muda sempre que o CSS ou a busca mudam -> o navegador não usa a cópia antiga
+    js = open(os.path.join(OUT, "assets", "busca.js"), encoding="utf-8").read()
+    VERSAO = hashlib.sha1((css + js).encode("utf-8")).hexdigest()[:8]
+    # listas em ordem de mais estoque (depois pelo nome)
+    produtos = sorted(produtos, key=lambda p: (-p["estoque"], p["nome"].lower(), p["referencia"]))
 
     emp, urls = CFG["empresa"], []
     cats = {}
@@ -654,7 +661,7 @@ def catalogo(produtos, r, h1, sub=None, populares=False):
 </div>
 {bloco_nao_achou()}
 <script>window.CBMAQ={{raiz:{json.dumps(r)},wa:{json.dumps(CFG['whatsapp'])},tpl:{json.dumps(CFG['mensagem_whatsapp'])},empresa:{json.dumps(CFG['empresa'])},ico:{json.dumps(ICON_WA)}}};</script>
-<script src="{r}assets/busca.js" defer></script>"""
+<script src="{r}assets/busca.js?v={VERSAO}" defer></script>"""
 
 
 def manter_removidos(prods):

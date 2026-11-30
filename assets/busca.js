@@ -115,7 +115,7 @@
       }
       if (s) res.push([s, it.p]);
     }
-    res.sort(function (a, b) { return b[0] - a[0] || (a[1][1] < b[1][1] ? -1 : 1); });
+    res.sort(function (a, b) { return b[0] - a[0] || b[1][5] - a[1][5] || (a[1][1] < b[1][1] ? -1 : 1); });  // mais parecido; empate: mais estoque
     return res.slice(0, limite || 100).map(function (x) { return x[1]; });
   }
 
@@ -172,7 +172,7 @@
       res = buscar(base, t, 200);
       info.textContent = res.length ? (res.length >= 200 ? 'Mostrando os 200 resultados mais parecidos — digite mais detalhes para refinar' : res.length + ' resultado(s)') : '';
     } else {                                  // só filtros: peças com estoque primeiro
-      res = base.map(function (it) { return it.p; }).sort(function (a, b) { return (b[5] > 0) - (a[5] > 0); });
+      res = base.map(function (it) { return it.p; }).sort(function (a, b) { return b[5] - a[5]; });   // mais estoque primeiro
       var total = res.length; res = res.slice(0, 300);
       info.textContent = total.toLocaleString('pt-BR') + ' peça(s)' + (total > 300 ? ' — mostrando 300; digite uma referência ou nome para refinar' : '');
     }
