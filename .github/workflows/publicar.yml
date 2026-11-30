@@ -50,7 +50,9 @@ jobs:
       - name: Gerar o site
         env:
           SO_COM_ESTOQUE: "1"   # TEMPORÁRIO: 1º envio só com as peças em estoque. Remover para publicar tudo.
-        run: python gerar_site.py produtos.csv
+        run: |
+          python gerar_site.py produtos.csv | tee /tmp/gerar.log
+          echo "::notice title=Gerar::$(tail -1 /tmp/gerar.log) | $(grep -h 'SO_COM_ESTOQUE\|LIMITE' /tmp/gerar.log | tr '\n' ' ') | arquivos em site/: $(find site -type f | wc -l)"
 
       - name: Salvar histórico de páginas (endereços fixos e produtos removidos)
         run: |
@@ -103,15 +105,18 @@ jobs:
                   os.makedirs(os.path.dirname(d), exist_ok=True)
                   shutil.copy2(os.path.join('site', f), d); n += 1
           print(f"{n} arquivos novos ou alterados para enviar")
+          print(f"::notice title=Envio::{n} arquivos novos ou alterados para enviar (manifesto anterior: {len(ant)} arquivos)")
           PY
 
           # 3) envia (4 em paralelo); repete até 3 vezes se a conexão cair — o que já subiu não é reenviado
           for tentativa in 1 2 3; do
-            if lftp_run "mirror --reverse --no-perms --parallel=4 --verbose=1 /tmp/envio/ $PASTA"; then ok=1; break; fi
+            set +e; lftp_run "mirror --reverse --no-perms --parallel=4 --verbose=1 /tmp/envio/ $PASTA" 2>&1 | tee /tmp/lftp.log; rc=${PIPESTATUS[0]}; set -e
+            echo "::notice title=FTP tentativa $tentativa (saida $rc)::$(grep -ciE 'transferring|enviando' /tmp/lftp.log) arquivos transferidos | $(grep -iE 'error|erro|fatal' /tmp/lftp.log | head -3 | tr '\n' ' ') | $(tail -2 /tmp/lftp.log | tr '\n' ' ')"
+            if [ "$rc" = 0 ]; then ok=1; break; fi
             echo "::warning::Conexão caiu (tentativa $tentativa). Retomando..."; sleep 20
           done
           [ "${ok:-}" = 1 ] || { echo "::error::Falha no envio FTP depois de 3 tentativas."; exit 1; }
 
           # 4) só grava o manifesto no fim, quando tudo subiu
-          lftp_run "put site/.manifesto.txt -o $PASTA/.manifesto.txt"
-          echo "Publicado."
+          lftp_run "put site/.manifesto.txt -o $PASTA/.manifesto.txt; cls -l $PASTA/.manifesto.txt $PASTA/index.html"
+          echo "::notice title=Publicado::manifesto com $(wc -l < site/.manifesto.txt) arquivos gravado no servidor"
