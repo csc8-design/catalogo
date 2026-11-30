@@ -323,3 +323,18 @@ html, body { overflow-x: clip; }
 .faixa-redes svg { width: 18px; height: 18px; }
 .faixa-redes .redes a:hover { opacity: .8; }
 @media (max-width: 760px) { .faixa-in span { padding: 0 104px 0 12px; text-align: left; } .faixa-redes .redes { gap: 10px; } .faixa-redes svg { width: 17px; height: 17px; } }
+
+/* SEO: texto próprio das páginas de entrada, índice de peças e links de peças (sem cards) */
+.seo-txt { max-width: 1000px; margin: 34px auto 10px; }
+.seo-txt p { color: var(--mudo); text-align: center; max-width: 760px; margin: 0 auto 18px; line-height: 1.7; }
+.seo-txt p a { color: var(--prim); }
+.seo-txt h2 { font-size: 18px; text-align: center; margin: 0 0 10px; }
+.links-pecas { columns: 2 340px; column-gap: 32px; max-width: 1000px; margin: 10px auto 24px; }
+.links-pecas a { display: block; padding: 7px 0; color: var(--prim); text-decoration: none; border-bottom: 1px solid var(--borda); break-inside: avoid; font-size: 14.5px; }
+.links-pecas a b { font-weight: 700; margin-right: 4px; }
+.links-pecas a small { color: #1a8f4a; font-weight: 600; }
+.links-pecas a:hover { color: var(--sec); }
+.indice small { color: var(--mudo); font-weight: 400; }
+.ver-cat { margin-top: 14px; }
+.ver-cat a { color: var(--prim); font-weight: 700; }
+.buscando .seo-txt { display: none; }

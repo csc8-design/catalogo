@@ -151,7 +151,7 @@ def url_maquina(nome):
 
 
 def links_menu(r):
-    return (f'<a href="{r}index.html">Início</a>'
+    return (f'<a href="{r}./">Início</a>'
             f'<a href="{r}marcas.html">Marcas</a><a href="{r}maquinas.html">Máquinas</a>'
             f'<a href="{r}quem-somos.html">Quem Somos</a><a href="{link_whats()}" target="_blank" rel="noopener">Contato</a>'
             f'<a href="{E(CFG["site_oficial"])}" target="_blank" rel="noopener">Site oficial</a>'
@@ -286,7 +286,7 @@ def pagina(titulo, descricao, url_rel, corpo, prof=0, jsonld=None, barra="", cla
 <input type="checkbox" id="menu-abre" class="menu-chk" aria-hidden="true">
 <header class="topo"><div class="wrap topo-in">
   <label for="menu-abre" class="hamburguer" aria-label="Abrir menu">{I_MENU}</label>
-  <a href="{r}index.html" class="logo"><img src="{r}{E(CFG['logo'])}" alt="{E(CFG['empresa'])}" width="190" height="51"></a>
+  <a href="{r}./" class="logo"><img src="{r}{E(CFG['logo'])}" alt="{E(CFG['empresa'])}" width="190" height="51"></a>
   <form class="busca" action="{r}index.html" method="get" role="search">
     <input id="q" name="q" type="search" placeholder="Nome, referência ou marca" autocomplete="off" aria-label="Buscar produto">
     <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -318,12 +318,12 @@ def pagina(titulo, descricao, url_rel, corpo, prof=0, jsonld=None, barra="", cla
 def rodape_links(r):
     return (f'''<div class="wrap rod-marcas"><h3>Marcas</h3><p>{' · '.join(f'<a href="{r}{url_marca(m["nome"])}">{E(m["nome"])}</a>' for m in SEO["marcas"])}</p>
 <h3>Máquinas</h3><p>{' · '.join(f'<a href="{r}{url_maquina(m["nome"])}">{E(m["nome"])}</a>' for m in SEO["maquinas"])}</p>
-<p class="nota-marca">As marcas citadas pertencem a seus respectivos fabricantes. · <a href="{r}mapa-do-site.html">Mapa do site</a></p></div>''')
+<p class="nota-marca">As marcas citadas pertencem a seus respectivos fabricantes. · <a href="{r}indice.html">Índice de peças</a> · <a href="{r}mapa-do-site.html">Mapa do site</a></p></div>''')
 
 
 def rodape_curto(r):
     return (f'<div class="wrap rod-marcas"><p class="nota-marca"><a href="{r}marcas.html">Marcas</a> · <a href="{r}maquinas.html">Máquinas</a> · '
-            f'<a href="{r}mapa-do-site.html">Mapa do site</a> · As marcas citadas pertencem a seus respectivos fabricantes.</p></div>')
+            f'<a href="{r}indice.html">Índice de peças</a> · <a href="{r}mapa-do-site.html">Mapa do site</a> · As marcas citadas pertencem a seus respectivos fabricantes.</p></div>')
 
 
 def titulo(p):
@@ -382,7 +382,7 @@ def paginacao(atual, total, prefixo):
 def gerar(produtos):
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
-    for d in ("p", "produtos", "assets", "marcas", "maquinas", "pecas"):
+    for d in ("p", "produtos", "assets", "marcas", "maquinas", "pecas", "indice"):
         os.makedirs(os.path.join(OUT, d))
     for f in os.listdir(os.path.join(BASE, "assets")):
         orig = os.path.join(BASE, "assets", f)
@@ -405,16 +405,18 @@ def gerar(produtos):
 
     # --- páginas de produto
     for p in produtos:
-        desc = f"Referência {p['referencia']} – {p['nome']}" + "" + \
-               (f". {unidades(p['estoque'])} em estoque na {emp}. Consulte o preço pelo WhatsApp." if p["estoque"] > 0
-                else f". Consulte preço e disponibilidade com a {emp} pelo WhatsApp.")
+        nb = nome_bonito(p["nome"])
+        desc = (f"{nb} – referência {p['referencia']}" + (f", categoria {p['categoria']}" if p["categoria"] else "")
+                + (f". {unidades(p['estoque'])} em estoque com pronta entrega na {emp}" if p["estoque"] > 0 else f". Consulte a disponibilidade com a {emp}")
+                + ", Brasília-DF, com envio para todo o Brasil. Atendimento pelo WhatsApp.")
+        grp = grupo_indice(p)
         img = f'<img class="foto" src="{E(p["imagem"])}" alt="{E(p["nome"])}" loading="lazy">' if p["imagem"] else ""
         alt = p["ref_compacta"] if p["ref_compacta"] != p["referencia"] else ""
         cod_int = p["codigo"] if p["codigo"] and p["codigo"] != p["referencia"] else ""
         dados = [("Referência", p["referencia"]), ("Referência alternativa", alt), ("Código interno", cod_int), ("Categoria", p["categoria"]), ("Tipo de peça", p["tipo"]), ("Aplicação", p["aplicacao"])]
         tabela = "".join(f"<tr><th>{k}</th><td>{E(v)}</td></tr>" for k, v in dados if v)
         corpo = f"""
-<nav class="trilha"><a href="../index.html">Início</a> › {(E(p['categoria']) + ' › ') if p['categoria'] else ''}Ref. {E(p['referencia'])}</nav>
+<nav class="trilha"><a href="../">Início</a> › <a href="../{url_indice(grp)}">{E(grp)}</a> › Ref. {E(p['referencia'])}</nav>
 <article class="produto">{img}
   <div><p class="ref-rotulo">Referência</p><h1><span class="h1-ref">{E(p['referencia'])}</span> {E(p["nome"])}</h1>
   {etiquetas(p)}
@@ -422,7 +424,8 @@ def gerar(produtos):
   {f'<p class="estoque grande">{unidades(p["estoque"])} em estoque</p>' if p["estoque"] > 0 else ''}
   <a class="btn-wa grande" href="{link_whats(p)}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar no WhatsApp</span></a>
   <p class="aviso">Resposta rápida de um consultor {E(emp)} · {E(CFG['horario'])}</p>
-  <table class="ficha">{tabela}</table></div>
+  <table class="ficha">{tabela}</table>
+  <p class="ver-cat"><a href="../{url_indice(grp)}">Ver todas as peças {E(grp)} ›</a></p></div>
 </article>
 """
         ld = {"@context": "https://schema.org", "@type": "Product", "name": titulo(p), "sku": p["codigo"] or p["referencia"], "mpn": p["referencia"],
@@ -431,7 +434,8 @@ def gerar(produtos):
             ld["category"] = " > ".join(x for x in (p["categoria"], p["tipo"]) if x)
         if p["imagem"]:
             ld["image"] = p["imagem"]
-        salvar(f"p/{p['slug']}.html", pagina(f"{titulo(p)} | {emp}", desc, f"p/{p['slug']}.html", corpo, 1, ld, rodape_completo=False,
+        ld = [ld, trilha_ld([("Início", ""), (grp, url_indice(grp)), (f"Ref. {p['referencia']}", f"p/{p['slug']}.html")])]
+        salvar(f"p/{p['slug']}.html", pagina(titulo_produto(p, emp), desc, f"p/{p['slug']}.html", corpo, 1, ld, rodape_completo=False,
                barra=f'<div class="barra-wa"><div class="barra-info"><strong>{E(p["referencia"])}</strong>'
                      + (f'<span class="estoque">{fmt(p["estoque"])} em estoque</span>' if p["estoque"] > 0 else '<span>Preço sob consulta</span>')
                      + f'</div><a class="btn-wa" href="{link_whats(p)}" target="_blank" rel="noopener">{ICON_WA}<span>Consultar</span></a></div>'), "0.6")
@@ -447,14 +451,15 @@ def gerar(produtos):
 
     # --- quem somos
     qs = "".join(f"<p>{t}</p>" for t in CFG["quem_somos"])
-    corpo = f"""<div class="pag-tit"><h1>Quem Somos</h1><nav class="trilha"><a href="index.html">Início</a> › Quem Somos</nav></div>
+    corpo = f"""<div class="pag-tit"><h1>Quem Somos</h1><nav class="trilha"><a href="./">Início</a> › Quem Somos</nav></div>
 <article class="texto"><h2 class="tit-texto">{E(CFG['quem_somos_titulo'])}</h2>{qs}
 <p><a class="btn" href="{E(CFG['site_oficial'])}" target="_blank" rel="noopener">Conheça o site oficial: {E(site_oficial_txt())}</a></p></article>
 <section class="numeros">{''.join(f'<div><strong>{E(a)}</strong><span>{E(b)}</span></div>' for a, b in CFG['destaques'])}</section>"""
     salvar("quem-somos.html", pagina(f"Quem Somos | {emp}", CFG["sobre"], "quem-somos.html", corpo), "0.6")
 
-    # --- páginas de marcas e máquinas (SEO)
+    # --- páginas de marcas e máquinas (SEO) + índice de peças por categoria
     gerar_paginas_seo(produtos, salvar)
+    gerar_indice(produtos, salvar)
 
     # --- índice de busca (leve) + home
     idx = [[p["referencia"], p["nome"], "", p["slug"], p["codigo"] if p["codigo"] != p["referencia"] else "", p["estoque"],
@@ -475,7 +480,7 @@ def gerar(produtos):
     hoje = date.today().isoformat()
     blocos = [urls[i:i + 45000] for i in range(0, len(urls), 45000)]
     for i, b in enumerate(blocos, 1):
-        xml = "".join(f"<url><loc>{dom}/{'' if u == 'index.html' else u}</loc><lastmod>{hoje}</lastmod><priority>{pr}</priority></url>" for u, pr in b)
+        xml = "".join(f"<url><loc>{dom}/{'' if u == 'index.html' else u}</loc><priority>{pr}</priority></url>" for u, pr in b)
         open(os.path.join(OUT, f"sitemap-{i}.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}</urlset>')
     idx_xml = "".join(f"<sitemap><loc>{dom}/sitemap-{i}.xml</loc></sitemap>" for i in range(1, len(blocos) + 1))
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{idx_xml}</sitemapindex>')
@@ -514,6 +519,13 @@ def gerar_paginas_seo(produtos, salvar):
     porque os produtos não têm marca cadastrada: a pessoa pesquisa a peça que quer."""
     emp = CFG["empresa"]
     marcas, maquinas = SEO["marcas"], SEO["maquinas"]
+    RL = Relacionados(produtos)
+    nomes_marcas = [m["nome"] for m in marcas]
+    def marca_de(txt):
+        for nm in nomes_marcas:
+            if norm_txt(nm) in norm_txt(txt):
+                return nm
+        return ""
     todas = ", ".join(m["nome"] for m in marcas)
     for m in marcas:
         n = m["nome"]
@@ -522,8 +534,9 @@ def gerar_paginas_seo(produtos, salvar):
         desc = f"{n}: peças {n} e peças para máquinas pesadas, agrícolas e linha amarela de todas as marcas. Estoque próprio em Brasília, entrega para todo o Brasil. Consulte pelo WhatsApp."
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Peças {n}", "about": {"@type": "Brand", "name": n}}
         salvar(rel, pagina(f"{n} | Peças {n} com Pronta Entrega | {emp}", desc, rel,
-                           catalogo(produtos, "../", f"Peças {n}", sub), 1,
-                           [ld, trilha_ld([("Início", "index.html"), ("Marcas", "marcas.html"), (f"Peças {n}", rel)])], classe="home"), "0.9")
+                           catalogo(produtos, "../", f"Peças {n}", sub, extra=bloco_relacionados(RL.buscar2([n]), "../", n,
+                                    f"A {n} fabrica {m['equip']}." if m.get("equip") else "")), 1,
+                           [ld, trilha_ld([("Início", ""), ("Marcas", "marcas.html"), (f"Peças {n}", rel)])], classe="home"), "0.9")
     for m in maquinas:
         n, pl = m["nome"], m["plural"]
         rel = url_maquina(n)
@@ -531,8 +544,9 @@ def gerar_paginas_seo(produtos, salvar):
         desc = f"Peças para {pl}: {todas[:120]} e mais. Estoque próprio, entrega para todo o Brasil. Consulte pelo WhatsApp."
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Peças para {n}"}
         salvar(rel, pagina(f"Peças para {n} – Pronta Entrega | {emp}", desc, rel,
-                           catalogo(produtos, "../", f"Peças para {n}", sub), 1,
-                           [ld, trilha_ld([("Início", "index.html"), ("Máquinas", "maquinas.html"), (f"Peças para {n}", rel)])], classe="home"), "0.9")
+                           catalogo(produtos, "../", f"Peças para {n}", sub, extra=bloco_relacionados(RL.buscar2(m.get("busca") or [n]), "../", pl,
+                                    f"Peças para {pl} da linha {m['linha']}: motor, transmissão, hidráulica, elétrica, filtros e rodagem." if m.get("linha") else "")), 1,
+                           [ld, trilha_ld([("Início", ""), ("Máquinas", "maquinas.html"), (f"Peças para {n}", rel)])], classe="home"), "0.9")
     # páginas por tipo de peça (as buscas mais comuns no Google)
     TIPO_TXT = {"colheitadeira": "colheitadeira", "pulverizador": "pulverizador", "carregador frontal": "carregador frontal", "minicarregadeira": "minicarregadeira", "miniescavadeira": "miniescavadeira", "manipulador telescópico": "manipulador telescópico", "trator": "trator", "pá carregadeira": "pá carregadeira", "escavadeira": "escavadeira hidráulica", "retroescavadeira": "retroescavadeira",
                 "motor": "motor", "rolo compactador": "rolo compactador", "motoniveladora": "motoniveladora"}
@@ -542,7 +556,8 @@ def gerar_paginas_seo(produtos, salvar):
         rel = f"pecas/{slug(n)}.html"
         sub = f"{n} para {t['para']}. Pesquise pela referência ou pelo nome no estoque {emp}:"
         desc = f"{n} para {t['para']}. Estoque próprio em Brasília, entrega para todo o Brasil. Consulte preço pelo WhatsApp."
-        salvar(rel, pagina(f"{t.get('titulo', n)} | {emp}", desc, rel, catalogo(produtos, "../", n, sub), 1,
+        salvar(rel, pagina(f"{t.get('titulo', n)} | {emp}", desc, rel, catalogo(produtos, "../", n, sub, extra=bloco_relacionados(RL.buscar2([n]), "../", n.lower(),
+                                    f"{n} para {t['para']}.")), 1,
                            [{"@context": "https://schema.org", "@type": "CollectionPage", "name": n}], classe="home"), "0.8")
         mapa.append((n, rel))
     # páginas por modelo de máquina (ex.: "Peças Lovol TE254")
@@ -558,7 +573,14 @@ def gerar_paginas_seo(produtos, salvar):
         lds = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": h1}]
         if bq["grupo"] == "local":
             lds.append(dados_empresa())
-        salvar(rel, pagina(f"{bq['titulo']} | {emp}" if bq.get("titulo") else f"{h1} – Pronta Entrega | {emp}", desc, rel, catalogo(produtos, "../", h1, sub), 1, lds, classe="home"),
+        mb = marca_de(h1)
+        alts = [h1] + ([mb] if mb else [])
+        assunto = re.sub(r"^Peças (para )?", "", h1)
+        ach = ([], []) if bq["grupo"] == "local" else RL.buscar2(alts)
+        intro = (f"A {emp} atende {bq['para']} com estoque próprio em Brasília-DF e envio para todo o Brasil." if bq["grupo"] == "local"
+                 else f"{h1} para {bq['para']}.")
+        salvar(rel, pagina(f"{bq['titulo']} | {emp}" if bq.get("titulo") else f"{h1} – Pronta Entrega | {emp}", desc, rel,
+                           catalogo(produtos, "../", h1, sub, extra=bloco_relacionados(ach, "../", assunto.lower() if assunto[:1].islower() else assunto, intro)), 1, lds, classe="home"),
                PRIO[bq["prio"]])
         mapa_busca.append((bq["grupo"], h1, rel))
     for m in SEO.get("modelos", []):
@@ -576,7 +598,10 @@ def gerar_paginas_seo(produtos, salvar):
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1,
               "about": {"@type": "Product", "name": nome, "brand": {"@type": "Brand", "name": marca}}}
         tit = f"{h1} ({apel}) | {maq.capitalize()} {nome} | {emp}" if apel else f"{h1} | {maq.capitalize()} {nome} | {emp}"
-        salvar(rel, pagina(tit, desc, rel, catalogo(produtos, "../", h1, sub), 1, [ld], classe="home"), PRIO.get(m.get("prio", 3), "0.6"))
+        ach = RL.buscar2([f"{marca} {modelo}", modelo, marca])
+        intro = f"Peças {oque}, para manutenção preventiva e corretiva."
+        salvar(rel, pagina(tit, desc, rel, catalogo(produtos, "../", h1, sub, extra=bloco_relacionados(ach, "../", nome, intro)), 1, [ld], classe="home"),
+               PRIO.get(m.get("prio", 3), "0.6"))
         mapa_mod.append((marca, h1, rel))
     # mapa do site (link discreto no rodapé) para o Google achar todas as páginas
     grupos = {}
@@ -595,11 +620,11 @@ def gerar_paginas_seo(produtos, salvar):
              + "".join(bloco(f"Modelos {g}", it) for g, it in grupos.items()))
     salvar("mapa-do-site.html", pagina(f"Mapa do site | {emp}", f"Todas as páginas do catálogo de peças {emp}: marcas, máquinas, modelos, tipos de peça e atendimento por região.", "mapa-do-site.html", corpo), "0.5")
 
-    corpo = f"""<div class="pag-tit"><h1>Marcas</h1><nav class="trilha"><a href="index.html">Início</a> › Marcas</nav></div>
+    corpo = f"""<div class="pag-tit"><h1>Marcas</h1><nav class="trilha"><a href="./">Início</a> › Marcas</nav></div>
 <p class="sub centro-txt">Trabalhamos com peças para as principais marcas da linha agrícola, da linha amarela e de motores diesel.</p>
 <nav class="indice">{''.join(f'<a href="{url_marca(m["nome"])}">{E(m["nome"])}</a>' for m in marcas)}</nav>"""
     salvar("marcas.html", pagina(f"Marcas – Peças {', '.join(m['nome'] for m in marcas[:5])} e mais | {emp}", f"Peças para {todas}.", "marcas.html", corpo), "0.8")
-    corpo = f"""<div class="pag-tit"><h1>Máquinas</h1><nav class="trilha"><a href="index.html">Início</a> › Máquinas</nav></div>
+    corpo = f"""<div class="pag-tit"><h1>Máquinas</h1><nav class="trilha"><a href="./">Início</a> › Máquinas</nav></div>
 <p class="sub centro-txt">Trabalhamos com peças para tratores, máquinas agrícolas, linha amarela e motores diesel.</p>
 <nav class="indice">{''.join(f'<a href="{url_maquina(m["nome"])}">{E(m["nome"])}</a>' for m in maquinas)}</nav>"""
     salvar("maquinas.html", pagina(f"Máquinas – Peças para Tratores, Pás Carregadeiras, Escavadeiras | {emp}",
@@ -630,7 +655,159 @@ def numeros_catalogo(produtos):
             f'<div><strong>{fmt(unid)}</strong><span>produtos em estoque</span></div></div>')
 
 
-def catalogo(produtos, r, h1, sub=None, populares=False):
+
+# ---------------------------------------------------------------- SEO: nomes, índice e peças relacionadas
+MINUSC = {"de", "do", "da", "dos", "das", "e", "com", "para", "p/", "em", "na", "no", "a", "o", "c/", "s/"}
+
+
+def nome_bonito(nome):
+    """PARAFUSO-PRISIONEIRO RODA -> Parafuso-Prisioneiro Roda (mantém códigos e siglas curtas)."""
+    def palavra(w, i):
+        if any(ch.isdigit() for ch in w):
+            return w.upper()
+        if w.lower() in MINUSC and i > 0:
+            return w.lower()
+        if (len(w) <= 3 or "/" in w) and w.isupper():
+            return w
+        return "-".join(x[:1].upper() + x[1:].lower() for x in w.split("-"))
+    return " ".join(palavra(w, i) for i, w in enumerate(nome.split()))
+
+
+def titulo_produto(p, emp):
+    nb = nome_bonito(p["nome"])
+    base = f"{nb} {p['referencia']}"
+    cat = p.get("categoria") or ""
+    if cat and norm_txt(cat) not in norm_txt(nb):
+        if len(base) + len(cat) + 3 <= 58:
+            base += f" – {cat}"
+    fim = f" | Pronta Entrega {emp}" if p["estoque"] > 0 else f" | {emp}"
+    return base + (fim if len(base) + len(fim) <= 72 else f" | {emp}")
+
+
+def grupo_indice(p):
+    return p.get("categoria") or p.get("tipo") or "Outras peças"
+
+
+def url_indice(grupo, pag=1):
+    return f"indice/{slug(grupo)}{'' if pag == 1 else '-' + str(pag)}.html"
+
+
+PARADAS = {"pecas", "peca", "para", "de", "do", "da", "dos", "das", "em", "e", "com", "a", "o", "os", "as",
+           "pronta", "entrega", "original", "originais", "genuina", "genuinas", "reposicao", "df", "brasil", "comprar", "preco", "loja"}
+
+
+class Relacionados:
+    """Acha as peças que combinam com o assunto de uma página (ex.: "Filtro Lovol")."""
+    def __init__(self, produtos):
+        self.prods = produtos
+        self.vocab = {}
+        for i, p in enumerate(produtos):
+            txt = norm_txt(" ".join(x for x in (p["nome"], p.get("categoria"), p.get("tipo")) if x))
+            for w in set(re.findall(r"[a-z0-9]+", txt)):
+                self.vocab.setdefault(w, set()).add(i)
+        self.cache = {}
+
+    def _token(self, t):
+        if t in self.cache:
+            return self.cache[t]
+        raiz = t[:-1] if len(t) > 4 and t.endswith("s") else t
+        achados = set()
+        for w, ids in self.vocab.items():
+            if w.startswith(raiz):
+                achados |= ids
+        self.cache[t] = achados
+        return achados
+
+    def tokens(self, texto):
+        return [t for t in re.findall(r"[a-z0-9]+", norm_txt(texto)) if t not in PARADAS and len(t) >= 2]
+
+    def buscar(self, grupos_termos, limite=24):
+        return self.buscar2(grupos_termos)[1]
+
+    def buscar2(self, grupos_termos):
+        """Devolve (peças da primeira alternativa que achou algo, todas as peças em ordem)."""
+        principais = None
+        """grupos_termos: lista de alternativas; cada alternativa é um texto cujas palavras TODAS precisam aparecer.
+        Usa a primeira alternativa que achar peças; completa com as seguintes."""
+        ids, ordem = set(), []
+        for texto in grupos_termos:
+            ts = self.tokens(texto)
+            if not ts:
+                continue
+            achados = None
+            for t in ts:
+                a = self._token(t)
+                achados = a if achados is None else achados & a
+                if not achados:
+                    break
+            if achados and principais is None:
+                principais = [self.prods[i] for i in achados]
+            for i in sorted(achados or [], key=lambda i: (-self.prods[i]["estoque"], self.prods[i]["nome"])):
+                if i not in ids:
+                    ids.add(i)
+                    ordem.append(i)
+        return (principais or [], [self.prods[i] for i in ordem])
+
+
+def bloco_relacionados(achados, r, assunto, intro=""):
+    """Texto próprio da página + links de texto para as peças que combinam (sem cards).
+    achados: lista de peças ou (principais, todas) — os números usam só as principais."""
+    emp = CFG["empresa"]
+    principais, achados = achados if isinstance(achados, tuple) else (achados, achados)
+    if not achados:
+        corpo = f'<p>{intro} Use a busca no topo para encontrar a peça pela referência ou pelo nome, ou fale com um consultor {E(emp)}.</p>' if intro else ""
+        return f'<section class="seo-txt">{corpo}</section>' if corpo else ""
+    base = principais or achados
+    com = [p for p in base if p["estoque"] > 0]
+    cats = {}
+    for p in base:
+        g = grupo_indice(p)
+        cats[g] = cats.get(g, 0) + 1
+    top = [c for c, _ in sorted(cats.items(), key=lambda x: -x[1]) if c != "Outras peças"][:4]
+    txt = (f"{intro} " if intro else "") + (
+        f"No catálogo {E(emp)} há {fmt(len(base))} {'peça relacionada' if len(base) == 1 else 'peças relacionadas'} a {E(assunto)}"
+        + (f", {fmt(len(com))} com estoque agora" if com else "") + ".")
+    if top:
+        txt += " As categorias mais comuns são " + ", ".join(f'<a href="{r}{url_indice(c)}">{E(c)}</a>' for c in top) + "."
+    links = "".join(f'<a href="{r}p/{p["slug"]}.html"><b>{E(p["referencia"])}</b> {E(nome_bonito(p["nome"]))}'
+                    f'{"<small> · em estoque</small>" if p["estoque"] > 0 else ""}</a>' for p in achados[:24])
+    return (f'<section class="seo-txt"><p>{txt}</p><h2>Peças de {E(assunto)}</h2>'
+            f'<nav class="links-pecas">{links}</nav></section>')
+
+
+def gerar_indice(produtos, salvar):
+    """Índice de peças por categoria: só links de texto (para o Google achar todas as páginas de produto)."""
+    emp, pp = CFG["empresa"], 400
+    grupos = {}
+    for p in produtos:
+        grupos.setdefault(grupo_indice(p), []).append(p)
+    nomes = sorted(grupos, key=lambda g: (g == "Outras peças", g.lower()))
+    for g in nomes:
+        lista = grupos[g]
+        com = sum(1 for p in lista if p["estoque"] > 0)
+        total = -(-len(lista) // pp)
+        for n in range(1, total + 1):
+            fatia = lista[(n - 1) * pp: n * pp]
+            rel = url_indice(g, n)
+            pags = "" if total == 1 else '<nav class="paginas">' + "".join(
+                f'<span class="atual">{i}</span>' if i == n else f'<a href="../{url_indice(g, i)}">{i}</a>' for i in range(1, total + 1)) + "</nav>"
+            links = "".join(f'<a href="../p/{p["slug"]}.html"><b>{E(p["referencia"])}</b> {E(nome_bonito(p["nome"]))}'
+                            f'{"<small> · em estoque</small>" if p["estoque"] > 0 else ""}</a>' for p in fatia)
+            corpo = (f'<div class="pag-tit"><h1>Peças {E(g)}</h1><nav class="trilha"><a href="../">Início</a> › <a href="../indice.html">Índice de peças</a> › {E(g)}</nav></div>'
+                     f'<p class="sub centro-txt">{fmt(len(lista))} peças nesta categoria, {fmt(com)} com estoque.'
+                     f'{f" Página {n} de {total}." if total > 1 else ""} Clique na peça para ver os detalhes e consultar pelo WhatsApp.</p>'
+                     f'{pags}<nav class="links-pecas">{links}</nav>{pags}')
+            tit = f"Peças {g}" + (f" – página {n}" if n > 1 else "") + f" | Catálogo {emp}"
+            desc = f"Lista de peças {g} da {emp}: {fmt(len(lista))} referências, {fmt(com)} com estoque em Brasília-DF e envio para todo o Brasil."
+            salvar(rel, pagina(tit, desc, rel, corpo, 1, trilha_ld([("Início", ""), ("Índice de peças", "indice.html"), (g, rel)])), "0.4")
+    itens = "".join(f'<a href="{url_indice(g)}">{E(g)} <small>({fmt(len(grupos[g]))})</small></a>' for g in nomes)
+    corpo = (f'<div class="pag-tit"><h1>Índice de peças</h1><nav class="trilha"><a href="./">Início</a> › Índice de peças</nav></div>'
+             f'<p class="sub centro-txt">Todas as {fmt(len(produtos))} peças do catálogo {E(emp)}, separadas por categoria.</p>'
+             f'<nav class="indice">{itens}</nav>')
+    salvar("indice.html", pagina(f"Índice de peças por categoria | {emp}", f"Índice com as {fmt(len(produtos))} peças do catálogo {emp}, por categoria.", "indice.html", corpo), "0.5")
+
+
+def catalogo(produtos, r, h1, sub=None, populares=False, extra=""):
     """Busca de produtos (página inicial e páginas de marca/máquina). Os produtos só aparecem ao pesquisar."""
     sub = sub or "Peças para máquinas pesadas, agrícolas e linha amarela de todas as marcas."
     marcas = " · ".join(f'<a href="{r}{url_marca(m["nome"])}">{E(m["nome"])}</a>' for m in SEO["marcas"][:8]) + f' · <a href="{r}marcas.html">e outras marcas</a>'
@@ -645,6 +822,7 @@ def catalogo(produtos, r, h1, sub=None, populares=False):
 </section>
 <p id="info" class="sub centro-txt"></p>
 <ul id="resultados" class="lista"></ul>
+{extra}
 <div id="nao-achou" class="nao-achou" hidden>
   <h2>Peça não encontrada no catálogo</h2>
   <p>Podemos ter em estoque ou trazer direto da fábrica. Fale com um consultor e confirme a disponibilidade.</p>
