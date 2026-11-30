@@ -624,10 +624,10 @@ def bloco_nao_achou():
 def numeros_catalogo(produtos):
     """Quantas peças (SKUs) existem e quantas têm estoque, sem listar nenhuma."""
     total = len(produtos)
-    com = sum(1 for p in produtos if p["estoque"] > 0)
+    unid = int(sum(p["estoque"] for p in produtos if p["estoque"] > 0))   # soma das unidades de todas as peças
     tot_txt = f"+{total // 1000} mil" if total >= 2000 else fmt(total)
     return (f'<div class="contagem"><div><strong>{tot_txt}</strong><span>peças cadastradas (SKUs)</span></div>'
-            f'<div><strong>{fmt(com)}</strong><span>peças com estoque</span></div></div>')
+            f'<div><strong>{fmt(unid)}</strong><span>produtos em estoque</span></div></div>')
 
 
 def catalogo(produtos, r, h1, sub=None, populares=False):
@@ -640,7 +640,7 @@ def catalogo(produtos, r, h1, sub=None, populares=False):
   <p>{E(sub)}</p>
   <p class="dica-busca"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Use a busca no topo da página: pesquise pelo <strong>nome</strong>, pela <strong>referência</strong>, pela <strong>categoria</strong> ou pela <strong>marca</strong> da peça.</p>
   {numeros_catalogo(produtos)}
-  <p class="trabalhamos">Trabalhamos com: {marcas}</p>{mais_procurados(r) if populares else ""}
+  <p class="trabalhamos">Trabalhamos com: {marcas}</p>
 </section>
 <p id="info" class="sub centro-txt"></p>
 <ul id="resultados" class="lista"></ul>
