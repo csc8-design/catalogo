@@ -69,9 +69,14 @@ jobs:
         run: |
           sudo apt-get install -y -qq lftp > /dev/null
           PASTA="${FTP_PASTA:-./}"
-          CONF='set ftp:ssl-allow true; set ftp:passive-mode true;
+          # O FTP da Hostinger apresenta o certificado *.hstgr.io (nome diferente do host). Em vez de desligar
+          # a verificação, aceita SÓ este certificado (impressão digital SHA1). Quando a Hostinger renovar o
+          # certificado o envio falha com "Certificate verification": atualize CERT_FTP com a nova impressão
+          # digital (openssl s_client -starttls ftp -connect ftp.cbmaq.com.br:21 | openssl x509 -noout -fingerprint -sha1).
+          CERT_FTP='D5:F8:12:83:AA:BE:1E:92:51:FF:84:B3:A5:65:D6:51:91:C9:A5:28'
+          CONF="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate/$CERT_FTP no; set ftp:passive-mode true;
                 set net:timeout 30; set net:max-retries 10; set net:reconnect-interval-base 5;
-                set net:reconnect-interval-max 60; set cmd:fail-exit true'
+                set net:reconnect-interval-max 60; set cmd:fail-exit true"
           lftp_run() { lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" -e "$CONF; $1; bye"; }
 
           # 1) manifesto do último envio (se não existir, é o primeiro envio: manda tudo)
