@@ -113,7 +113,7 @@ def link_whats(p=None):
     if p:
         msg = CFG["mensagem_whatsapp"].format(produto=p["nome"], referencia=p["referencia"], codigo=p["referencia"])
     else:
-        msg = f"Olá! Vim pelo catálogo da {CFG['empresa']} e gostaria de fazer uma consulta."
+        msg = f"Olá! Vim pelo catálogo da {CFG['empresa']} e gostaria de fazer uma consulta de peças."
     return f"https://wa.me/{CFG['whatsapp']}?text={quote(msg)}"
 
 
