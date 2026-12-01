@@ -466,6 +466,9 @@ def gerar(produtos):
             p["categoria"], p["tipo"]] for p in produtos]
     json.dump(idx, open(os.path.join(OUT, "busca.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     corpo = carrossel() + catalogo(produtos, "", "Catálogo de Peças", populares=True)
+    eco = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ecossistema.html")   # seção "Nosso Ecossistema" (soluções CBMaq)
+    if os.path.exists(eco):
+        corpo += open(eco, encoding="utf-8").read()
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": emp, "url": CFG["dominio"],
           "potentialAction": {"@type": "SearchAction", "target": CFG["dominio"].rstrip("/") + "/index.html?q={search_term_string}",
                               "query-input": "required name=search_term_string"}}
