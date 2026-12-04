@@ -40,13 +40,20 @@
 }
 @media (max-width: 520px) { .eco-trilho { gap: 8px; height: 430px; } .eco-card:not(.ativo) { flex-basis: 42px; } .eco-btn { padding: 11px 20px; font-size: 13.5px; } .eco-info { padding: 0 18px 22px; } .eco-info h3 { font-size: 21px; } .eco-info p { font-size: 13.5px; } .eco-vert { font-size: 10.5px; } }
 .buscando .eco { display: none; }
+/* de fora a fora: o fundo ocupa a largura toda da tela */
+.eco { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+@media (min-width: 901px) {
+  .eco-in.wrap { max-width: none; padding-left: max(16px, calc((100vw - 1200px) / 2)); padding-right: 0; grid-template-columns: minmax(300px, 420px) 1fr; }
+  .eco-trilho { overflow: hidden; }
+  .eco-card { flex-shrink: 0; }
+}
 .eco-trilho { touch-action: pan-y; }
 </style>
 <script>
 (function () {
   var tr = document.getElementById('eco-trilho'); if (!tr) return;
   var cs = [].slice.call(tr.children), at = 0, tm, parado = false;
-  var vis = function () { return window.innerWidth <= 520 ? 3 : window.innerWidth <= 900 ? 5 : 4; };
+  var vis = function () { return window.innerWidth <= 520 ? 3 : window.innerWidth <= 900 ? 5 : 11; };
   function mostra(n) {
     at = (n + cs.length) % cs.length;
     var v = vis();
