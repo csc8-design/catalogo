@@ -404,9 +404,20 @@ def gerar(produtos):
         urls.append((rel, prioridade))
 
     # --- páginas de produto
+    por_grupo = {}
+    for p in sorted(produtos, key=lambda x: (norm_txt(x["nome"]), x["referencia"])):
+        por_grupo.setdefault(grupo_indice(p), []).append(p)
+    posicao = {id(p): (g, i) for g, lst in por_grupo.items() for i, p in enumerate(lst)}
+
+    def vizinhos(p, n=12):
+        g, i = posicao[id(p)]
+        lst = por_grupo[g]
+        ini = max(0, min(i - n // 2, len(lst) - n - 1))
+        return [x for x in lst[ini:ini + n + 1] if x is not p][:n]
+
     for p in produtos:
         nb = nome_bonito(p["nome"])
-        desc = (f"{nb} – referência {p['referencia']}" + (f", categoria {p['categoria']}" if p["categoria"] else "")
+        desc = (f"{p['referencia']} – {nb}" + (f", categoria {p['categoria']}" if p["categoria"] else "")
                 + (f". {unidades(p['estoque'])} em estoque com pronta entrega na {emp}" if p["estoque"] > 0 else f". Consulte a disponibilidade com a {emp}")
                 + ", Brasília-DF, com envio para todo o Brasil. Atendimento pelo WhatsApp.")
         grp = grupo_indice(p)
@@ -415,6 +426,21 @@ def gerar(produtos):
         cod_int = p["codigo"] if p["codigo"] and p["codigo"] != p["referencia"] else ""
         dados = [("Referência", p["referencia"]), ("Referência alternativa", alt), ("Código interno", cod_int), ("Categoria", p["categoria"]), ("Tipo de peça", p["tipo"]), ("Aplicação", p["aplicacao"])]
         tabela = "".join(f"<tr><th>{k}</th><td>{E(v)}</td></tr>" for k, v in dados if v)
+        formas = [p["referencia"], p["ref_compacta"]]
+        sem_pref = re.sub(r"^[A-Za-z]{1,3}-(?=[A-Za-z]*\d)", "", p["referencia"])
+        formas += [sem_pref, re.sub(r"[^0-9A-Za-z]", "", sem_pref).upper()]
+        formas = list(dict.fromkeys(f for f in formas if f))
+        viz = vizinhos(p)
+        links_viz = "".join(f'<a href="{x["slug"]}.html"><b>{E(x["referencia"])}</b> {E(nome_bonito(x["nome"]))}'
+                            f'{"<small> · em estoque</small>" if x["estoque"] > 0 else ""}</a>' for x in viz)
+        texto_seo = (f'<section class="seo-txt"><p>A peça <strong>{E(nb)}</strong>, referência <strong>{E(p["referencia"])}</strong>'
+                     + (f', da linha {E(p["categoria"])}' if p["categoria"] else '')
+                     + (f', está disponível com {unidades(p["estoque"])} em estoque para pronta entrega' if p["estoque"] > 0 else ', pode ser consultada')
+                     + f' na {E(emp)}, em Brasília-DF, com envio para todo o Brasil. '
+                     + (f'Esta referência também é procurada como {", ".join(E(f) for f in formas[1:])}. ' if len(formas) > 1 else '')
+                     + 'Fale com um consultor pelo WhatsApp para confirmar a aplicação na sua máquina.</p>'
+                     + (f'<h2>Peças relacionadas – {E(grp)}</h2><nav class="links-pecas">{links_viz}</nav>' if viz else '')
+                     + '</section>')
         corpo = f"""
 <nav class="trilha"><a href="../">Início</a> › <a href="../{url_indice(grp)}">{E(grp)}</a> › Ref. {E(p['referencia'])}</nav>
 <article class="produto">{img}
@@ -427,6 +453,7 @@ def gerar(produtos):
   <table class="ficha">{tabela}</table>
   <p class="ver-cat"><a href="../{url_indice(grp)}">Ver todas as peças {E(grp)} ›</a></p></div>
 </article>
+{texto_seo}
 """
         ld = {"@context": "https://schema.org", "@type": "Product", "name": titulo(p), "sku": p["codigo"] or p["referencia"], "mpn": p["referencia"],
               "description": desc}
@@ -678,7 +705,7 @@ def nome_bonito(nome):
 
 def titulo_produto(p, emp):
     nb = nome_bonito(p["nome"])
-    base = f"{nb} {p['referencia']}"
+    base = f"{p['referencia']} {nb}"
     cat = p.get("categoria") or ""
     if cat and norm_txt(cat) not in norm_txt(nb):
         if len(base) + len(cat) + 3 <= 58:
