@@ -18,7 +18,7 @@ marca, categoria, aplicacao, imagem, estoque.  Obrigatórias: nome + referencia 
 A REFERÊNCIA é o campo principal: vem sempre na frente do nome, no título da
 página, no endereço (URL) e na busca.
 """
-import csv, hashlib, json, html, os, re, shutil, sys, unicodedata
+import csv, hashlib, json, html, os, re, shutil, sys, unicodedata, zlib
 from datetime import date
 from urllib.parse import quote
 
@@ -409,6 +409,11 @@ def gerar(produtos):
         por_grupo.setdefault(grupo_indice(p), []).append(p)
     posicao = {id(p): (g, i) for g, lst in por_grupo.items() for i, p in enumerate(lst)}
 
+    por_raiz, por_tipo = {}, {}
+    for p in produtos:
+        por_raiz.setdefault(raiz_ref(p["referencia"]), []).append(p)
+        por_tipo.setdefault((grupo_indice(p), p["tipo"]), []).append(p)
+
     def vizinhos(p, n=12):
         g, i = posicao[id(p)]
         lst = por_grupo[g]
@@ -430,15 +435,33 @@ def gerar(produtos):
         sem_pref = re.sub(r"^[A-Za-z]{1,3}-(?=[A-Za-z]*\d)", "", p["referencia"])
         formas += [sem_pref, re.sub(r"[^0-9A-Za-z]", "", sem_pref).upper()]
         formas = list(dict.fromkeys(f for f in formas if f))
-        viz = vizinhos(p)
-        links_viz = "".join(f'<a href="{x["slug"]}.html"><b>{E(x["referencia"])}</b> {E(nome_bonito(x["nome"]))}'
+        rz = raiz_ref(p["referencia"])
+        versoes = [x for x in por_raiz.get(rz, []) if x is not p][:8] if len(rz) >= 5 else []
+        viz = [x for x in vizinhos(p) if x not in versoes]
+        links_viz = "".join(f'<a href="{x["slug"]}.html"><b>{E(x["referencia"])}</b> {E(nome_extenso(x["nome"]))}'
                             f'{"<small> · em estoque</small>" if x["estoque"] > 0 else ""}</a>' for x in viz)
-        texto_seo = (f'<section class="seo-txt"><p>A peça <strong>{E(nb)}</strong>, referência <strong>{E(p["referencia"])}</strong>'
-                     + (f', da linha {E(p["categoria"])}' if p["categoria"] else '')
-                     + (f', está disponível com {unidades(p["estoque"])} em estoque para pronta entrega' if p["estoque"] > 0 else ', pode ser consultada')
-                     + f' na {E(emp)}, em Brasília-DF, com envio para todo o Brasil. '
-                     + (f'Esta referência também é procurada como {", ".join(E(f) for f in formas[1:])}. ' if len(formas) > 1 else '')
-                     + 'Fale com um consultor pelo WhatsApp para confirmar a aplicação na sua máquina.</p>'
+        nx = nome_extenso(p["nome"])
+        mesmo_tipo = por_tipo.get((grp, p["tipo"]), [])
+        com_est = sum(1 for x in mesmo_tipo if x["estoque"] > 0)
+        k = zlib.crc32(p["referencia"].encode()) % 3     # varia a redação de uma peça para outra
+        abre = [f'<strong>{E(nx)}</strong> com referência <strong>{E(p["referencia"])}</strong>',
+                f'A referência <strong>{E(p["referencia"])}</strong> corresponde a <strong>{E(nx)}</strong>',
+                f'Procura <strong>{E(nx)}</strong>? A referência é <strong>{E(p["referencia"])}</strong>'][k]
+        linha = (f'{" da linha" if k != 2 else ", linha"} {E(p["categoria"])}' if p["categoria"] else '') \
+                + (f' ({E(p["tipo"])})' if p["tipo"] and p["tipo"] != p["categoria"] else '')
+        if p["estoque"] > 0:
+            est = [f'Temos {unidades(p["estoque"])} em estoque para envio imediato',
+                   f'Há {unidades(p["estoque"])} disponíveis para pronta entrega',
+                   f'O estoque atual é de {unidades(p["estoque"])}'][k]
+        else:
+            est = 'No momento a peça está sem estoque; consulte prazo e alternativas com um consultor'
+        ctx = (f' Ela faz parte de um grupo de {fmt(len(mesmo_tipo))} peças {E(p["tipo"] or grp)} no catálogo, {fmt(com_est)} com estoque agora.'
+               if len(mesmo_tipo) > 1 else '')
+        apl = f' Aplicação: {E(p["aplicacao"])}.' if p["aplicacao"] else ''
+        txt_ver = (' Outras versões da mesma peça: ' + ", ".join(f'<a href="{x["slug"]}.html">{E(x["referencia"])}</a>' for x in versoes) + '.') if versoes else ''
+        formas_txt = (f' Também é procurada como {", ".join(E(f) for f in formas[1:])}.' if len(formas) > 1 else '')
+        texto_seo = (f'<section class="seo-txt"><p>{abre}{linha}. {est} na {E(emp)}, em Brasília-DF, com envio para todo o Brasil.'
+                     f'{ctx}{apl}{txt_ver}{formas_txt} Para confirmar a aplicação na sua máquina, fale com um consultor pelo WhatsApp.</p>'
                      + (f'<h2>Peças relacionadas – {E(grp)}</h2><nav class="links-pecas">{links_viz}</nav>' if viz else '')
                      + '</section>')
         corpo = f"""
@@ -703,15 +726,42 @@ def nome_bonito(nome):
     return " ".join(palavra(w, i) for i, w in enumerate(nome.split()))
 
 
-def titulo_produto(p, emp):
-    nb = nome_bonito(p["nome"])
+def titulo_produto(p, emp, limite=60):
+    nb = nome_extenso(p["nome"])
+    fim = f" | {emp}"
     base = f"{p['referencia']} {nb}"
+    while len(base) + len(fim) > limite and " " in base[len(p['referencia']) + 1:]:
+        base = base.rsplit(" ", 1)[0]          # corta na palavra, nunca no meio
     cat = p.get("categoria") or ""
-    if cat and norm_txt(cat) not in norm_txt(nb):
-        if len(base) + len(cat) + 3 <= 58:
-            base += f" – {cat}"
-    fim = f" | Pronta Entrega {emp}" if p["estoque"] > 0 else f" | {emp}"
-    return base + (fim if len(base) + len(fim) <= 72 else f" | {emp}")
+    if cat and norm_txt(cat) not in norm_txt(base) and len(base) + len(cat) + 3 + len(fim) <= limite:
+        base += f" – {cat}"
+    return base + fim
+
+
+# abreviações comuns nos nomes do DealerNet, escritas por extenso (texto e título mais claros para o Google)
+ABREV = {"COMB": "Combustível", "ELEM": "Elemento", "HIDR": "Hidráulico", "CONEX": "Conexão", "CONJ": "Conjunto",
+         "PRIM": "Primário", "PRI": "Primário", "SEC": "Secundário", "JG": "Jogo", "CX": "Caixa", "PIST": "Pistão",
+         "PRESS": "Pressão", "OLEO": "Óleo", "AGUA": "Água", "ACO": "Aço", "BRACO": "Braço", "DAGUA": "D'Água",
+         "COMBUSTIVEL": "Combustível", "COMBUSTIVELPRIMARIO": "Combustível Primário", "HIDRAULICO": "Hidráulico",
+         "HIDRAULICA": "Hidráulica", "PRIMARIO": "Primário", "SECUNDARIO": "Secundário", "VALVULA": "Válvula",
+         "ELETRICO": "Elétrico", "ELETRICA": "Elétrica", "PISTAO": "Pistão", "CONEXAO": "Conexão", "TRANSMISSAO": "Transmissão",
+         "DIRECAO": "Direção", "REDUCAO": "Redução", "VEDACAO": "Vedação", "ROLAMENTO": "Rolamento", "SEGURANCA": "Segurança"}
+
+
+def nome_extenso(nome):
+    """Nome bonito com as abreviações conhecidas escritas por extenso (ex.: ELEM COMB PRIM -> Elemento Combustível Primário)."""
+    partes = []
+    for w in nome_bonito(nome).split():
+        chave = re.sub(r"[^A-Za-z]", "", w).upper()
+        partes.append(ABREV.get(chave, w) if chave and chave == re.sub(r"[^A-Za-z]", "", w).upper() and w.isalpha() else w)
+    return " ".join(partes)
+
+
+def raiz_ref(ref):
+    """Raiz da referência, para achar versões da mesma peça (RP-FP0801002037-A / -B / FP0801002037A)."""
+    r = re.sub(r"^[A-Za-z]{1,3}-(?=[A-Za-z]*\d)", "", ref.upper())
+    r = re.sub(r"[^0-9A-Z]", "", r)
+    return re.sub(r"(?<=\d)[A-Z]{1,2}\d?$", "", r)
 
 
 def grupo_indice(p):
