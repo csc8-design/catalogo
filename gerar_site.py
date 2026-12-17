@@ -422,9 +422,9 @@ def gerar(produtos):
 
     for p in produtos:
         nb = nome_bonito(p["nome"])
-        desc = (f"{p['referencia']} – {nb}" + (f", categoria {p['categoria']}" if p["categoria"] else "")
-                + (f". {unidades(p['estoque'])} em estoque com pronta entrega na {emp}" if p["estoque"] > 0 else f". Consulte a disponibilidade com a {emp}")
-                + ", Brasília-DF, com envio para todo o Brasil. Atendimento pelo WhatsApp.")
+        desc = (f"{p['referencia']} – {nb}. "
+                + (f"✔ {fmt(p['estoque'])} em estoque " if p["estoque"] > 0 else "✔ Consulte disponibilidade ")
+                + "✔ Envio para todo o Brasil ✔ Orçamento rápido no WhatsApp.")
         grp = grupo_indice(p)
         img = f'<img class="foto" src="{E(p["imagem"])}" alt="{E(p["nome"])}" loading="lazy">' if p["imagem"] else ""
         alt = p["ref_compacta"] if p["ref_compacta"] != p["referencia"] else ""
@@ -580,21 +580,24 @@ def gerar_paginas_seo(produtos, salvar):
                 return nm
         return ""
     todas = ", ".join(m["nome"] for m in marcas)
+    grupos_idx = {norm_txt(grupo_indice(p)): grupo_indice(p) for p in produtos}
     for m in marcas:
         n = m["nome"]
         rel = url_marca(n)
+        gi = grupos_idx.get(norm_txt(f"pecas {n}")) or grupos_idx.get(norm_txt(n))
+        lista_txt = f'<p class="ver-cat centro-txt"><a href="../{url_indice(gi)}"><strong>Ver a lista completa de peças {E(n)} ›</strong></a></p>' if gi else ""
         sub = f"A {emp} trabalha com peças {n} e de todas as marcas da linha agrícola e da linha amarela. Pesquise sua peça:"
-        desc = f"{n}: peças {n} e peças para máquinas pesadas, agrícolas e linha amarela de todas as marcas. Estoque próprio em Brasília, entrega para todo o Brasil. Consulte pelo WhatsApp."
+        desc = f"Peças {n} e peças para máquinas pesadas e agrícolas. ✔ Pronta entrega ✔ Envio para todo o Brasil ✔ Orçamento no WhatsApp."
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Peças {n}", "about": {"@type": "Brand", "name": n}}
         salvar(rel, pagina(f"{n} | Peças {n} com Pronta Entrega | {emp}", desc, rel,
-                           catalogo(produtos, "../", f"Peças {n}", sub, extra=bloco_relacionados(RL.buscar2([n]), "../", n,
+                           catalogo(produtos, "../", f"Peças {n}", sub, extra=lista_txt + bloco_relacionados(RL.buscar2([n]), "../", n,
                                     f"A {n} fabrica {m['equip']}." if m.get("equip") else "")), 1,
                            [ld, trilha_ld([("Início", ""), ("Marcas", "marcas.html"), (f"Peças {n}", rel)])], classe="home"), "0.9")
     for m in maquinas:
         n, pl = m["nome"], m["plural"]
         rel = url_maquina(n)
         sub = f"A {emp} trabalha com peças para {pl} de todas as marcas. Pesquise sua peça:"
-        desc = f"Peças para {pl}: {todas[:120]} e mais. Estoque próprio, entrega para todo o Brasil. Consulte pelo WhatsApp."
+        desc = f"Peças para {pl}: {todas[:120]} e mais. ✔ Estoque próprio ✔ Envio para todo o Brasil ✔ Orçamento rápido pelo WhatsApp."
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Peças para {n}"}
         salvar(rel, pagina(f"Peças para {n} – Pronta Entrega | {emp}", desc, rel,
                            catalogo(produtos, "../", f"Peças para {n}", sub, extra=bloco_relacionados(RL.buscar2(m.get("busca") or [n]), "../", pl,
@@ -608,7 +611,7 @@ def gerar_paginas_seo(produtos, salvar):
         n = t["nome"]
         rel = f"pecas/{slug(n)}.html"
         sub = f"{n} para {t['para']}. Pesquise pela referência ou pelo nome no estoque {emp}:"
-        desc = f"{n} para {t['para']}. Estoque próprio em Brasília, entrega para todo o Brasil. Consulte preço pelo WhatsApp."
+        desc = f"{n} para {t['para']}. ✔ Pronta entrega ✔ Envio para todo o Brasil ✔ Orçamento no WhatsApp."
         salvar(rel, pagina(f"{t.get('titulo', n)} | {emp}", desc, rel, catalogo(produtos, "../", n, sub, extra=bloco_relacionados(RL.buscar2([n]), "../", n.lower(),
                                     f"{n} para {t['para']}.")), 1,
                            [{"@context": "https://schema.org", "@type": "CollectionPage", "name": n}], classe="home"), "0.8")
@@ -622,7 +625,7 @@ def gerar_paginas_seo(produtos, salvar):
         h1 = bq["h1"]
         rel = f"pecas/{slug(h1)}.html"
         sub = bq.get("sub") or f"{h1} para {bq['para']}. Pesquise sua peça pela referência ou pelo nome no estoque {emp}:"
-        desc = f"{h1} para {bq['para']}. Estoque próprio em Brasília-DF e entrega para todo o Brasil. Consulte pelo WhatsApp."
+        desc = f"{h1} para {bq['para']}. ✔ Pronta entrega ✔ Envio para todo o Brasil ✔ Orçamento no WhatsApp."
         lds = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": h1}]
         if bq["grupo"] == "local":
             lds.append(dados_empresa())
@@ -647,7 +650,7 @@ def gerar_paginas_seo(produtos, salvar):
         if apel:
             oque += f" ({apel})"
         sub = f"Peças {oque}: filtros, motor, transmissão, hidráulica e elétrica. Pesquise sua peça no estoque {emp}:"
-        desc = f"Peças {oque}. Filtros, peças de motor, hidráulica e elétrica com estoque próprio e entrega para todo o Brasil. Consulte pelo WhatsApp."
+        desc = f"Peças {oque}. Filtros, peças de motor, hidráulica e elétrica ✔ Estoque próprio ✔ Envio para todo o Brasil ✔ Orçamento rápido pelo WhatsApp."
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1,
               "about": {"@type": "Product", "name": nome, "brand": {"@type": "Brand", "name": marca}}}
         tit = f"{h1} ({apel}) | {maq.capitalize()} {nome} | {emp}" if apel else f"{h1} | {maq.capitalize()} {nome} | {emp}"
@@ -862,6 +865,12 @@ def gerar_indice(produtos, salvar):
     for p in produtos:
         grupos.setdefault(grupo_indice(p), []).append(p)
     nomes = sorted(grupos, key=lambda g: (g == "Outras peças", g.lower()))
+    def marca_idx(g):
+        ng = norm_txt(g)
+        for m in SEO["marcas"]:
+            if ng in (norm_txt(m["nome"]), norm_txt("pecas " + m["nome"])):
+                return m["nome"]
+        return ""
     for g in nomes:
         lista = grupos[g]
         com = sum(1 for p in lista if p["estoque"] > 0)
@@ -869,16 +878,18 @@ def gerar_indice(produtos, salvar):
         for n in range(1, total + 1):
             fatia = lista[(n - 1) * pp: n * pp]
             rel = url_indice(g, n)
+            rot_g = g if norm_txt(g).startswith("pecas") else f"Peças {g}"
             pags = "" if total == 1 else '<nav class="paginas">' + "".join(
                 f'<span class="atual">{i}</span>' if i == n else f'<a href="../{url_indice(g, i)}">{i}</a>' for i in range(1, total + 1)) + "</nav>"
             links = "".join(f'<a href="../p/{p["slug"]}.html"><b>{E(p["referencia"])}</b> {E(nome_bonito(p["nome"]))}'
                             f'{"<small> · em estoque</small>" if p["estoque"] > 0 else ""}</a>' for p in fatia)
-            corpo = (f'<div class="pag-tit"><h1>Peças {E(g)}</h1><nav class="trilha"><a href="../">Início</a> › <a href="../indice.html">Índice de peças</a> › {E(g)}</nav></div>'
+            corpo = (f'<div class="pag-tit"><h1>{E(rot_g)}</h1><nav class="trilha"><a href="../">Início</a> › <a href="../indice.html">Índice de peças</a> › {E(g)}</nav></div>'
                      f'<p class="sub centro-txt">{fmt(len(lista))} peças nesta categoria, {fmt(com)} com estoque.'
                      f'{f" Página {n} de {total}." if total > 1 else ""} Clique na peça para ver os detalhes e consultar pelo WhatsApp.</p>'
-                     f'{pags}<nav class="links-pecas">{links}</nav>{pags}')
-            tit = f"Peças {g}" + (f" – página {n}" if n > 1 else "") + f" | Catálogo {emp}"
-            desc = f"Lista de peças {g} da {emp}: {fmt(len(lista))} referências, {fmt(com)} com estoque em Brasília-DF e envio para todo o Brasil."
+                     + (f'<p class="ver-cat"><a href="../{url_marca(mg)}">Peças {E(mg)}: busca, marcas e modelos atendidos ›</a></p>' if (mg := marca_idx(g)) else '')
+                     + f'{pags}<nav class="links-pecas">{links}</nav>{pags}')
+            tit = rot_g + (f" – página {n}" if n > 1 else f" – {fmt(com)} em Estoque" if com else "") + f" | {emp}"
+            desc = f"{rot_g}: {fmt(len(lista))} referências, {fmt(com)} em estoque. ✔ Pronta entrega ✔ Envio para todo o Brasil ✔ Orçamento rápido pelo WhatsApp."
             salvar(rel, pagina(tit, desc, rel, corpo, 1, trilha_ld([("Início", ""), ("Índice de peças", "indice.html"), (g, rel)])), "0.4")
     itens = "".join(f'<a href="{url_indice(g)}">{E(g)} <small>({fmt(len(grupos[g]))})</small></a>' for g in nomes)
     corpo = (f'<div class="pag-tit"><h1>Índice de peças</h1><nav class="trilha"><a href="./">Início</a> › Índice de peças</nav></div>'

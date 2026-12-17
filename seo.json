@@ -1907,6 +1907,12 @@
    "para": "tratores Mahindra 6060, 6065, 6075 e 6075E",
    "grupo": "marca",
    "prio": 2
-  }
+  },
+  {"h1": "Peças para Carregadeira Caterpillar", "para": "pás carregadeiras Caterpillar 924, 938, 950 e 966 e equivalentes", "grupo": "geral", "prio": 1},
+  {"h1": "Peças para Máquinas Pesadas Caterpillar", "para": "escavadeiras, retroescavadeiras, pás carregadeiras e motoniveladoras Caterpillar", "grupo": "geral", "prio": 1},
+  {"h1": "Peças para Retroescavadeira", "para": "retroescavadeiras Caterpillar, JCB, Case, Manitou, Randon e Lovol", "grupo": "geral", "prio": 1},
+  {"h1": "Peças para Escavadeira", "para": "escavadeiras hidráulicas Caterpillar, Komatsu, Volvo, LiuGong e Lovol", "grupo": "geral", "prio": 1},
+  {"h1": "Peças Komatsu", "para": "escavadeiras, pás carregadeiras e tratores de esteira Komatsu", "grupo": "geral", "prio": 1},
+  {"h1": "Peças para Motor de Trator", "para": "motores de tratores Mahindra, Lovol, Perkins, MWM e Weichai", "grupo": "geral", "prio": 1}
  ]
 }
